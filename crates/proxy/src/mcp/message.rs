@@ -1,5 +1,5 @@
 //! MCP protocol message types.
-//! AEGIS doesn't implement a full MCP SDK — it intercepts raw JSON-RPC
+//! Agents.Security doesn't implement a full MCP SDK — it intercepts raw JSON-RPC
 //! messages and inspects them at the firewall level.
 
 use serde::{Deserialize, Serialize};
@@ -51,7 +51,7 @@ impl McpMessage {
             result: None,
             error: Some(serde_json::json!({
                 "code": -32001,
-                "message": format!("AEGIS: Request blocked — {}", reason)
+                "message": format!("Agents.Security: Request blocked — {}", reason)
             })),
         }
     }
@@ -66,7 +66,7 @@ impl McpMessage {
             result: None,
             error: Some(serde_json::json!({
                 "code": -32002,
-                "message": "AEGIS: Request awaiting user approval. Try again shortly."
+                "message": "Agents.Security: Request awaiting user approval. Try again shortly."
             })),
         }
     }
@@ -119,7 +119,7 @@ pub struct McpResponse {
     pub id: serde_json::Value,
     /// The tool that was called
     pub tool_name: String,
-    /// Response content (may be modified by AEGIS)
+    /// Response content (may be modified by Agents.Security)
     pub content: Vec<ContentBlock>,
     /// Raw JSON for full inspection
     pub raw: serde_json::Value,

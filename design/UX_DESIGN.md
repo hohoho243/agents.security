@@ -1,4 +1,4 @@
-# AEGIS UX Design Document
+# Agents.Security UX Design Document
 ## AI Environment Gateway & Intelligent Shield
 
 **Version:** 1.0
@@ -31,13 +31,13 @@
 
 ### Core Principle: Firewall, Not Configuration
 
-AEGIS is a **firewall**. The user installs it, it runs, and it protects. The entire design philosophy rejects the configuration-heavy paradigm of enterprise access control tools (Cerbos, Permit.io, BeyondTrust) that require users to write policies, define roles, or understand authorization models.
+Agents.Security is a **firewall**. The user installs it, it runs, and it protects. The entire design philosophy rejects the configuration-heavy paradigm of enterprise access control tools (Cerbos, Permit.io, BeyondTrust) that require users to write policies, define roles, or understand authorization models.
 
-Instead, AEGIS borrows its interaction model from consumer security products: install, set a sensitivity level, and respond to alerts. The product monitors AI agent activity in real time, makes autonomous decisions about routine access, and escalates genuinely ambiguous or high-risk requests to the user for approval.
+Instead, Agents.Security borrows its interaction model from consumer security products: install, set a sensitivity level, and respond to alerts. The product monitors AI agent activity in real time, makes autonomous decisions about routine access, and escalates genuinely ambiguous or high-risk requests to the user for approval.
 
 ### The SysInternals DNA
 
-User research validated that the strongest positive response came from participants who described the experience as "SysInternals Process Monitor, but for AI." That product philosophy -- radical transparency of system activity, presented in a consumable stream -- is the foundation of the AEGIS dashboard. The critical difference is that AEGIS wraps that transparency in a consumer-grade visual skin: dark, cinematic, and designed to trigger the feeling of being in command of a sophisticated system.
+User research validated that the strongest positive response came from participants who described the experience as "SysInternals Process Monitor, but for AI." That product philosophy -- radical transparency of system activity, presented in a consumable stream -- is the foundation of the Agents.Security dashboard. The critical difference is that Agents.Security wraps that transparency in a consumer-grade visual skin: dark, cinematic, and designed to trigger the feeling of being in command of a sophisticated system.
 
 ### Dopamine Model
 
@@ -45,11 +45,11 @@ The engagement model is built on three psychological levers:
 
 1. **Mastery**: Users see threats being handled. The counter ticks up. They feel protected and knowledgeable.
 2. **Shock value**: Periodic transparency about what AI agents attempted to access (and was blocked) creates shareable moments.
-3. **Social proof**: Weekly reports with community percentile comparisons ("You blocked more threats than 73% of AEGIS users") create both validation and viral sharing.
+3. **Social proof**: Weekly reports with community percentile comparisons ("You blocked more threats than 73% of Agents.Security users") create both validation and viral sharing.
 
 ### Zero-Configuration Security
 
-The only user-facing configuration is a sensitivity slider from 1 to 10. Everything else -- rules, patterns, threat classification -- is computed by AEGIS from the user's approval/denial history and behavioral analysis. Users who want to see the internals can toggle open a "Learned Rules" panel, but this is hidden by default and never required.
+The only user-facing configuration is a sensitivity slider from 1 to 10. Everything else -- rules, patterns, threat classification -- is computed by Agents.Security from the user's approval/denial history and behavioral analysis. Users who want to see the internals can toggle open a "Learned Rules" panel, but this is hidden by default and never required.
 
 ---
 
@@ -164,7 +164,7 @@ Agent icons are unique per registered agent: each agent type (Claude Code, OpenC
 
 ### 3.1 Overview
 
-The Dashboard is the hero screen of AEGIS. It is the first screen users see after onboarding and the screen they return to most frequently. Its purpose is threefold: (1) convey real-time protection status at a glance, (2) stream AI agent activity with full transparency, and (3) surface pending approvals that require user action.
+The Dashboard is the hero screen of Agents.Security. It is the first screen users see after onboarding and the screen they return to most frequently. Its purpose is threefold: (1) convey real-time protection status at a glance, (2) stream AI agent activity with full transparency, and (3) surface pending approvals that require user action.
 
 The screen is organized into three vertical zones: the Shield Status Bar at the top, the Stats Counter Bar immediately below, and the Activity Feed occupying the remaining viewport. When pending approvals exist, a Pending Approvals section inserts itself between the Stats Bar and the Activity Feed, pushing the feed down.
 
@@ -176,7 +176,7 @@ The screen is organized into three vertical zones: the Shield Status Bar at the 
 **Layout (left to right):**
 
 1. **Shield Icon** (48px): A geometric shield glyph rendered as an SVG. The shield has three visual states:
-   - **Active (green)**: Steady slow pulse animation (see Section 10). Indicates AEGIS is running, all agents monitored, no pending issues.
+   - **Active (green)**: Steady slow pulse animation (see Section 10). Indicates Agents.Security is running, all agents monitored, no pending issues.
    - **Attention (amber)**: Faster pulse with amber glow. Indicates pending approvals awaiting user decision.
    - **Alert (red)**: Rapid pulse with red glow and subtle screen-edge vignette. Indicates a high-severity event was just blocked or a critical approval is overdue.
 
@@ -277,9 +277,9 @@ Clicking any row expands it inline. The expansion animates open over 250ms (ease
 
 **Expanded content:**
 
-Section A: AEGIS Reasoning
-- Header: "AEGIS Analysis" (Heading 3)
-- Body text: A natural-language explanation of why AEGIS made this verdict. Written in first person from AEGIS's perspective.
+Section A: Agents.Security Reasoning
+- Header: "Agents.Security Analysis" (Heading 3)
+- Body text: A natural-language explanation of why Agents.Security made this verdict. Written in first person from Agents.Security's perspective.
   - Example for ALLOWED: "This is a routine file read by Claude Code within your project directory. The file is a source code file with no sensitive content. This matches 147 similar operations I have observed from this agent."
   - Example for BLOCKED: "This agent attempted to read your SSH private key. Private cryptographic keys are classified as critical assets. No AI agent should access these under any sensitivity setting. This action was blocked automatically."
   - Example for ESCALATED: "Claude Code requested access to an email with the subject 'Your Coinbase verification code'. While this agent has permission to read work-related emails, this message contains a one-time authentication code for a financial service. I cannot determine intent with sufficient confidence and have escalated this to you for review."
@@ -318,7 +318,7 @@ When no activity has occurred (fresh install, no agents connected):
 
 - Large shield icon (96px, `--text-tertiary`, subtle breathing animation)
 - Heading: "No Activity Yet"
-- Body: "Connect an AI agent to start monitoring. AEGIS will show every action your AI takes in real time."
+- Body: "Connect an AI agent to start monitoring. Agents.Security will show every action your AI takes in real time."
 - CTA button: "Connect Your First Agent" (filled, `--text-accent` background)
 
 ### 3.6 Layout Composition
@@ -379,8 +379,8 @@ The area below the slider shows a dynamic explainer that updates as the slider i
 | Column | Header | Content (varies by slider position) |
 |---|---|---|
 | Auto-Allow (green zone) | "Automatically Allowed" | Description of what passes through without user intervention at this sensitivity level |
-| Escalate (amber zone) | "Escalated to You" | Description of what AEGIS will flag for your review |
-| Auto-Block (red zone) | "Automatically Blocked" | Description of what AEGIS blocks without asking |
+| Escalate (amber zone) | "Escalated to You" | Description of what Agents.Security will flag for your review |
+| Auto-Block (red zone) | "Automatically Blocked" | Description of what Agents.Security blocks without asking |
 
 **Example at sensitivity 5 (Balanced):**
 
@@ -404,7 +404,7 @@ The transition between states uses a 200ms crossfade on the text content as the 
 
 ### 4.3 Protection Overview
 
-Below the sensitivity section, a card titled "How AEGIS Protects You" provides a static explainer of the three-tier system:
+Below the sensitivity section, a card titled "How Agents.Security Protects You" provides a static explainer of the three-tier system:
 
 **Visual:** Three horizontal bars stacked vertically, each with an icon, color, and description.
 
@@ -430,13 +430,13 @@ Each bar is a rounded rectangle in the respective color at 10% opacity with a le
 - Agent icon and name identify which agent the rule applies to.
 - Verb: "read", "write", "execute", "call", "access".
 - Resource pattern: Displayed in mono type. Examples: "Gmail / subjects matching 'standup'", "./src/**/*", "Slack API / post to #general".
-- Risk assessment: The risk level AEGIS assigns to this class of action.
-- Source: How the rule was created. Always one of: "Your decision on [date]" (user approved/denied a specific action and AEGIS generalized), "AEGIS default" (built-in rule), or "Pattern detected" (AEGIS observed repeated safe behavior and auto-generated).
-- Toggle: A simple on/off switch. Turning off a rule means AEGIS will escalate matching actions instead of auto-deciding.
+- Risk assessment: The risk level Agents.Security assigns to this class of action.
+- Source: How the rule was created. Always one of: "Your decision on [date]" (user approved/denied a specific action and Agents.Security generalized), "Agents.Security default" (built-in rule), or "Pattern detected" (Agents.Security observed repeated safe behavior and auto-generated).
+- Toggle: A simple on/off switch. Turning off a rule means Agents.Security will escalate matching actions instead of auto-deciding.
 
 **Rule deletion:** Swiping left (mobile) or hovering to reveal a trash icon (desktop) allows deleting a learned rule. Deletion is confirmed with a brief inline confirmation ("Rule removed. Actions matching this pattern will be escalated.").
 
-**There is no "Add Rule" button.** Rules are only created by AEGIS in response to user decisions or observed patterns. This is a core design principle.
+**There is no "Add Rule" button.** Rules are only created by Agents.Security in response to user decisions or observed patterns. This is a core design principle.
 
 ---
 
@@ -444,7 +444,7 @@ Each bar is a rounded rectangle in the respective color at 10% opacity with a le
 
 ### 5.1 Purpose
 
-This screen provides a profile view of each AI agent connected to AEGIS. It answers: "Which AI agents are accessing my stuff, how much do I trust them, and what have they been doing?"
+This screen provides a profile view of each AI agent connected to Agents.Security. It answers: "Which AI agents are accessing my stuff, how much do I trust them, and what have they been doing?"
 
 ### 5.2 Agent Card Grid
 
@@ -463,7 +463,7 @@ Each agent is represented by a card (glassmorphism Level 1, 16px radius).
 
 **Trust Score zone** (below header, 64px):
 
-The trust score is a number from 0 to 100, computed by AEGIS from the agent's behavioral history. It is NOT configurable by the user.
+The trust score is a number from 0 to 100, computed by Agents.Security from the agent's behavioral history. It is NOT configurable by the user.
 
 - **Trust bar**: A horizontal bar (full card width minus padding, 10px tall, rounded).
   - Background: `--bg-tertiary`.
@@ -492,11 +492,11 @@ The trust score is a number from 0 to 100, computed by AEGIS from the agent's be
 **Action zone** (bottom of card, 48px):
 
 - "View Activity" link (text button, `--text-accent`): Navigates to Dashboard with this agent pre-filtered.
-- "Disconnect" link (text button, `--risk-blocked`): Removes the agent from AEGIS monitoring. Requires confirmation modal.
+- "Disconnect" link (text button, `--risk-blocked`): Removes the agent from Agents.Security monitoring. Requires confirmation modal.
 
 ### 5.3 Security Advisories Panel
 
-Below the agent grid, a section titled "Security Advisories" displays known CVEs and security issues for connected agents. This data is fetched from AEGIS's threat intelligence service.
+Below the agent grid, a section titled "Security Advisories" displays known CVEs and security issues for connected agents. This data is fetched from Agents.Security's threat intelligence service.
 
 **Advisory card anatomy:**
 
@@ -514,7 +514,7 @@ Below the agent grid, a section titled "Security Advisories" displays known CVEs
 
 - Severity badge uses standard risk colors: CRITICAL (red), HIGH (red), MEDIUM (amber), LOW (green).
 - Status indicates whether the user's installed version is affected.
-- Recommendation is generated by AEGIS and may suggest sensitivity adjustments, agent disconnection, or version updates.
+- Recommendation is generated by Agents.Security and may suggest sensitivity adjustments, agent disconnection, or version updates.
 - "Learn More" links to the CVE detail or vendor advisory.
 
 Advisory cards with CRITICAL severity affecting the user's installed agent version have a persistent red left border accent and a subtle pulsing red glow.
@@ -523,7 +523,7 @@ Advisory cards with CRITICAL severity affecting the user's installed agent versi
 
 - Large connection icon (96px, `--text-tertiary`)
 - Heading: "No Agents Connected"
-- Body: "AEGIS monitors AI agents that access your digital services. Connect your first agent to start."
+- Body: "Agents.Security monitors AI agents that access your digital services. Connect your first agent to start."
 - Instructional cards showing supported agent types with "Connect" buttons.
 
 ---
@@ -542,7 +542,7 @@ The report is presented as a full-screen, vertically scrollable experience with 
 
 - Background: Subtle radial gradient from `--bg-secondary` center to `--bg-primary` edges, with a very faint grid pattern overlay (opacity 0.03).
 - Content (centered):
-  - "AEGIS WEEKLY REPORT" (Label type, `--text-secondary`, wide tracking)
+  - "Agents.Security WEEKLY REPORT" (Label type, `--text-secondary`, wide tracking)
   - Date range (Heading 2, `--text-primary`): "Jan 27 -- Feb 2, 2026"
   - "Your AI Security Summary" (Body, `--text-secondary`)
 - The shield icon appears at the top center (64px) with a slow-spinning halo ring animation (one rotation per 8 seconds, `--risk-safe` color at 20% opacity).
@@ -577,7 +577,7 @@ Each block:
   - Date/time of event
   - Verdict: "AUTO-BLOCKED" in red badge
 
-If no high-severity threats were blocked, this section instead shows a positive reinforcement card: "NO MAJOR THREATS THIS WEEK" with a green treatment and the message "Your AI agents operated within safe parameters all week. AEGIS blocked [N] minor issues automatically."
+If no high-severity threats were blocked, this section instead shows a positive reinforcement card: "NO MAJOR THREATS THIS WEEK" with a green treatment and the message "Your AI agents operated within safe parameters all week. Agents.Security blocked [N] minor issues automatically."
 
 ### 6.5 Daily Activity Chart
 
@@ -650,11 +650,11 @@ A card with a bold statement:
 ```
 +----------------------------------------------------------------------+
 |                                                                      |
-|   "You blocked more threats than 73% of AEGIS users this week."     |
+|   "You blocked more threats than 73% of Agents.Security users this week."     |
 |                                                                      |
 |   [============================..........] 73rd percentile            |
 |                                                                      |
-|   Average AEGIS user: 21 blocks/week                                 |
+|   Average Agents.Security user: 21 blocks/week                                 |
 |   You: 34 blocks/week                                                |
 |                                                                      |
 +----------------------------------------------------------------------+
@@ -662,8 +662,8 @@ A card with a bold statement:
 
 - The percentile bar is a horizontal track with a marker at the user's position.
 - The comparison sentence is generated dynamically and always positioned to make the user feel engaged:
-  - High block count: "You blocked more threats than 73% of AEGIS users." (Implied: you face more threats, AEGIS is working hard for you.)
-  - Low block count: "Your AI agents are better behaved than 89% of AEGIS users." (Implied: you chose good agents.)
+  - High block count: "You blocked more threats than 73% of Agents.Security users." (Implied: you face more threats, Agents.Security is working hard for you.)
+  - Low block count: "Your AI agents are better behaved than 89% of Agents.Security users." (Implied: you chose good agents.)
   - Either framing is positive and shareable.
 
 ### 6.9 Share Button
@@ -671,11 +671,11 @@ A card with a bold statement:
 **Fixed at the bottom of the report, full-width CTA.**
 
 - Button: Large (56px tall), full content width, `--bg-tertiary` background with white text.
-- Text: "Share Your AEGIS Report"
+- Text: "Share Your Agents.Security Report"
 - Icon: Share/export icon on the right.
-- Action: Generates a stylized image (1080x1920 for stories, 1200x675 for feed) containing the hero stats, grade, community percentile, and AEGIS branding. Opens the native share sheet (mobile) or copies to clipboard with a download option (desktop).
+- Action: Generates a stylized image (1080x1920 for stories, 1200x675 for feed) containing the hero stats, grade, community percentile, and Agents.Security branding. Opens the native share sheet (mobile) or copies to clipboard with a download option (desktop).
 
-The share image uses the Dark Sentinel palette and is designed to be immediately recognizable as an AEGIS report on social feeds.
+The share image uses the Dark Sentinel palette and is designed to be immediately recognizable as an Agents.Security report on social feeds.
 
 ---
 
@@ -688,19 +688,19 @@ A single-column settings screen with grouped sections. Each section is a glassmo
 ### 7.2 Notification Channels
 
 **Section header:** "Notification Channels"
-**Description:** "Choose how AEGIS reaches you for approval requests. Use a channel your AI agents cannot access."
+**Description:** "Choose how Agents.Security reaches you for approval requests. Use a channel your AI agents cannot access."
 
 Channel options are presented as selectable cards (radio behavior -- one primary, but multiple can be enabled for redundancy):
 
 | Channel | Icon | Configuration |
 |---|---|---|
 | In-App | Bell icon | Always enabled (no configuration needed) |
-| Telegram | Telegram icon | "Connect Telegram" button. Flow: generates a unique code, user sends it to @AEGISBot in Telegram. Connected state shows username and "Test" button. |
+| Telegram | Telegram icon | "Connect Telegram" button. Flow: generates a unique code, user sends it to @Agents.SecurityBot in Telegram. Connected state shows username and "Test" button. |
 | Slack | Slack icon | "Connect Slack" button. OAuth flow to select workspace and channel. Connected state shows workspace name and channel. |
 | WhatsApp | WhatsApp icon | "Connect WhatsApp" button. Flow: enter phone number, verify via code. Connected state shows number (partially masked). |
 | Email | Envelope icon | "Connect Email" button. Enter email, verify via link. Connected state shows email (partially masked). |
 
-Each channel card shows its connection status and a toggle to enable/disable it. At least one channel must remain active -- attempting to disable the last active channel shows an inline warning: "At least one notification channel must be active for AEGIS to reach you."
+Each channel card shows its connection status and a toggle to enable/disable it. At least one channel must remain active -- attempting to disable the last active channel shows an inline warning: "At least one notification channel must be active for Agents.Security to reach you."
 
 **Security note** (displayed prominently): "Approval requests are sent to channels your AI agents cannot control. This prevents a compromised agent from approving its own actions."
 
@@ -711,14 +711,14 @@ Each channel card shows its connection status and a toggle to enable/disable it.
 All security options are presented as toggles with descriptions:
 
 1. **Fail-Closed Mode** (toggle, default: ON)
-   - Description: "When AEGIS cannot reach you for approval, automatically deny the action. Turning this off means actions may be allowed if you do not respond."
+   - Description: "When Agents.Security cannot reach you for approval, automatically deny the action. Turning this off means actions may be allowed if you do not respond."
    - Warning state: If toggled off, an amber inline warning appears: "Disabling fail-closed mode means AI agents may take actions without your explicit approval if you are unreachable."
 
 2. **Response Filtering** (toggle, default: ON)
    - Description: "Scan AI agent responses for sensitive data before they leave your system. Catches passwords, API keys, and personal information in outbound data."
 
 3. **Tamper Detection** (toggle, default: ON)
-   - Description: "Monitor AEGIS's own configuration files and audit logs for unauthorized modifications. Alerts you if any agent attempts to modify AEGIS settings."
+   - Description: "Monitor Agents.Security's own configuration files and audit logs for unauthorized modifications. Alerts you if any agent attempts to modify Agents.Security settings."
 
 4. **Auto-Deny Timeout** (numeric input with stepper, default: 300 seconds)
    - Description: "How long to wait for your approval before automatically denying a pending action."
@@ -727,24 +727,24 @@ All security options are presented as toggles with descriptions:
 
 5. **Audit Log Retention** (dropdown, default: 90 days)
    - Options: 30 days, 90 days, 1 year, Forever.
-   - Description: "How long AEGIS keeps detailed records of all AI agent activity."
+   - Description: "How long Agents.Security keeps detailed records of all AI agent activity."
 
 ### 7.4 Audit Trail Integrity
 
 **Section header:** "Audit Trail Integrity"
 
-A card displaying the integrity status of the AEGIS audit log.
+A card displaying the integrity status of the Agents.Security audit log.
 
 - **Status indicator**: Green shield with checkmark if intact, red shield with X if compromised.
 - **Last verified**: Timestamp of last integrity check.
 - **Hash chain status**: "All [N] entries verified" or "[N] entries with integrity warnings".
 - **Verification button**: "Verify Now" triggers an integrity check with a progress indicator.
 
-Description: "AEGIS maintains a cryptographically signed chain of all activity records. This verifies that no entries have been modified or deleted."
+Description: "Agents.Security maintains a cryptographically signed chain of all activity records. This verifies that no entries have been modified or deleted."
 
 ### 7.5 About Section
 
-**Section header:** "About AEGIS"
+**Section header:** "About Agents.Security"
 
 - Version number and build identifier
 - "Check for Updates" button
@@ -761,7 +761,7 @@ Description: "AEGIS maintains a cryptographically signed chain of all activity r
 
 ### 8.1 Overview
 
-Approval Cards are the most critical interactive component in AEGIS. They appear in two contexts: (1) the Pending Approvals section of the Dashboard, and (2) notification channel messages (Telegram, Slack, WhatsApp). The card must communicate enough context for the user to make a confident allow/deny decision in under 10 seconds.
+Approval Cards are the most critical interactive component in Agents.Security. They appear in two contexts: (1) the Pending Approvals section of the Dashboard, and (2) notification channel messages (Telegram, Slack, WhatsApp). The card must communicate enough context for the user to make a confident allow/deny decision in under 10 seconds.
 
 ### 8.2 Card Anatomy (In-App Version)
 
@@ -795,7 +795,7 @@ A horizontal bar spanning the card width:
 
 #### Zone 4: Flagging Explanation (variable height)
 
-- **Header**: "Why AEGIS flagged this" (Label type, `--risk-moderate`)
+- **Header**: "Why Agents.Security flagged this" (Label type, `--risk-moderate`)
 - **Body text** (Body small, `--text-secondary`): Natural-language explanation.
   Example: "This email matches financial service patterns and contains authentication credentials. Allowing access would expose your Coinbase recovery mechanism to this AI agent."
 
@@ -851,8 +851,8 @@ Three buttons in a horizontal row:
 **Button behavior:**
 
 - DENY: Immediately blocks the action. Card collapses with a red flash. The activity feed entry updates to "DENIED" verdict.
-- ALLOW ONCE: Permits this specific action. Card collapses with a blue flash. AEGIS does NOT create a learned rule from this decision.
-- ALWAYS ALLOW: Permits this action AND creates a learned rule. A brief inline confirmation appears: "AEGIS will remember this decision for similar actions by [agent name]." Card collapses with a green flash after 1.5 seconds.
+- ALLOW ONCE: Permits this specific action. Card collapses with a blue flash. Agents.Security does NOT create a learned rule from this decision.
+- ALWAYS ALLOW: Permits this action AND creates a learned rule. A brief inline confirmation appears: "Agents.Security will remember this decision for similar actions by [agent name]." Card collapses with a green flash after 1.5 seconds.
 
 ### 8.3 Card Anatomy (Notification Channel Version)
 
@@ -861,7 +861,7 @@ The notification channel version (Telegram, Slack, WhatsApp) is a simplified tex
 **Telegram format:**
 
 ```
---- AEGIS APPROVAL REQUEST ---
+--- Agents.Security APPROVAL REQUEST ---
 
 Agent: Claude Code
 Action: Read email
@@ -908,11 +908,11 @@ The threat counter is a persistent element visible across all screens (except du
 
 **Animation:** The counter uses the same odometer-roll animation as the Dashboard stats. When a threat is blocked in real-time, the relevant digit(s) roll upward. A brief red flash (150ms) accompanies each increment.
 
-**Psychological purpose:** The constantly incrementing counter creates a tangible, quantified sense of protection. Users see the number grow over days and weeks, reinforcing the value of AEGIS. It is analogous to an antivirus's "threats blocked" counter -- a proven engagement mechanic in consumer security software.
+**Psychological purpose:** The constantly incrementing counter creates a tangible, quantified sense of protection. Users see the number grow over days and weeks, reinforcing the value of Agents.Security. It is analogous to an antivirus's "threats blocked" counter -- a proven engagement mechanic in consumer security software.
 
 ### 9.2 Transparency Shocks
 
-At configurable intervals (default: weekly), AEGIS generates a "transparency moment" -- a notification or in-app card that highlights a particularly surprising or alarming action that was blocked.
+At configurable intervals (default: weekly), Agents.Security generates a "transparency moment" -- a notification or in-app card that highlights a particularly surprising or alarming action that was blocked.
 
 **Example:**
 
@@ -924,13 +924,13 @@ At configurable intervals (default: weekly), AEGIS generates a "transparency mom
 | ~/.config/metamask/vault.json -- your MetaMask wallet                |
 | encryption key.                                                      |
 |                                                                      |
-| AEGIS blocked this automatically.                                    |
+| Agents.Security blocked this automatically.                                    |
 |                                                                      |
 | [View Details]               [Share This]                            |
 +----------------------------------------------------------------------+
 ```
 
-These moments are selected by AEGIS's analysis engine based on the highest discrepancy between the severity of the blocked action and the user's likely awareness (i.e., things the user probably did not know their AI agent tried to do).
+These moments are selected by Agents.Security's analysis engine based on the highest discrepancy between the severity of the blocked action and the user's likely awareness (i.e., things the user probably did not know their AI agent tried to do).
 
 ### 9.3 Weekly Shareable Report Cards
 
@@ -939,25 +939,25 @@ Covered in detail in Section 6. The share image format is optimized for:
 - Twitter/X Feed: 1200x675, horizontal, all stats visible.
 - LinkedIn: 1200x627, professional framing.
 
-All share images include the AEGIS logo, a "Protected by AEGIS" watermark, and a QR code or short link for recipients to install AEGIS.
+All share images include the Agents.Security logo, a "Protected by Agents.Security" watermark, and a QR code or short link for recipients to install Agents.Security.
 
 ### 9.4 Community Percentile System
 
-All AEGIS users (with anonymized, aggregated data) contribute to a global statistics pool. Individual users see their position relative to the community:
+All Agents.Security users (with anonymized, aggregated data) contribute to a global statistics pool. Individual users see their position relative to the community:
 
 - "Threats blocked this week" percentile
 - "Average response time to approvals" percentile
 - "Agent trust score" percentile (average across agents)
 
-These percentiles are prominently featured in weekly reports and occasionally surfaced as in-app nudges: "You responded to approval requests faster than 91% of AEGIS users this week."
+These percentiles are prominently featured in weekly reports and occasionally surfaced as in-app nudges: "You responded to approval requests faster than 91% of Agents.Security users this week."
 
 ### 9.5 Achievement System (Subtle, Not Gamified)
 
-AEGIS does not use traditional gamification (badges, levels, streaks). Instead, it uses milestone acknowledgments that feel like security accomplishments:
+Agents.Security does not use traditional gamification (badges, levels, streaks). Instead, it uses milestone acknowledgments that feel like security accomplishments:
 
-- "1,000 actions monitored" -- "AEGIS has analyzed over 1,000 AI agent actions on your behalf."
+- "1,000 actions monitored" -- "Agents.Security has analyzed over 1,000 AI agent actions on your behalf."
 - "First threat blocked" -- shown after the first auto-block, with educational context.
-- "30-day streak" -- "AEGIS has protected your digital assets continuously for 30 days."
+- "30-day streak" -- "Agents.Security has protected your digital assets continuously for 30 days."
 - "Perfect week" -- "All AI agent activity this week was within safe parameters."
 
 These appear as subtle toast notifications (slide in from bottom-right, auto-dismiss after 5 seconds) and are logged in the Weekly Report.
@@ -970,7 +970,7 @@ All animations target 60fps. Hardware-accelerated properties (transform, opacity
 
 ### 10.1 Shield Pulse
 
-- **Trigger:** Continuous while AEGIS is active.
+- **Trigger:** Continuous while Agents.Security is active.
 - **Animation:** The shield icon scales between 1.0 and 1.04 on a sine curve.
 - **Duration per cycle:**
   - Active (green): 3000ms
@@ -1124,16 +1124,16 @@ Onboarding must take under 60 seconds and require zero technical knowledge. The 
 
 **Full-screen, centered content.**
 
-- AEGIS logo (animated shield materializing from particles, 2-second animation, plays once).
+- Agents.Security logo (animated shield materializing from particles, 2-second animation, plays once).
 - Headline: "Your AI Firewall" (Heading 1, `--text-primary`).
-- Subheadline: "AEGIS watches what your AI agents do and stops them when they cross the line." (Body, `--text-secondary`).
+- Subheadline: "Agents.Security watches what your AI agents do and stops them when they cross the line." (Body, `--text-secondary`).
 - CTA: "Get Started" (large button, `--text-accent` background, white text).
 
 ### 13.3 Step 2: Set Sensitivity (15 seconds)
 
 **Full-screen with the sensitivity slider centered.**
 
-- Headline: "How strict should AEGIS be?" (Heading 1).
+- Headline: "How strict should Agents.Security be?" (Heading 1).
 - The sensitivity slider (same component as Firewall Settings, see Section 4.2) with the three-column explainer visible.
 - The slider defaults to position 5 (Balanced).
 - Subtext: "You can change this anytime. Most users start at 5." (Body small, `--text-secondary`).
@@ -1143,8 +1143,8 @@ Onboarding must take under 60 seconds and require zero technical knowledge. The 
 
 **Full-screen with channel options.**
 
-- Headline: "How should AEGIS reach you?" (Heading 1).
-- Subheadline: "When AI does something unusual, AEGIS will ask you what to do." (Body, `--text-secondary`).
+- Headline: "How should Agents.Security reach you?" (Heading 1).
+- Subheadline: "When AI does something unusual, Agents.Security will ask you what to do." (Body, `--text-secondary`).
 - Channel cards (same as Settings, Section 7.2) with "Connect" actions.
 - "Skip for now -- use in-app notifications" text link at bottom.
   - If skipped, in-app notifications are enabled by default.
@@ -1154,11 +1154,11 @@ Onboarding must take under 60 seconds and require zero technical knowledge. The 
 **Full-screen with agent connection instructions.**
 
 - Headline: "Connect your AI agent" (Heading 1).
-- Subheadline: "AEGIS works with Claude Code, OpenClaw, Cursor, and any MCP-compatible agent." (Body, `--text-secondary`).
+- Subheadline: "Agents.Security works with Claude Code, OpenClaw, Cursor, and any MCP-compatible agent." (Body, `--text-secondary`).
 - Connection method cards:
-  - **Auto-detect**: "AEGIS detected [Agent Name] running on this system. Tap to connect." (Shown only if an agent is detected.)
-  - **MCP Configuration**: "Add AEGIS as an MCP middleware. Copy this configuration:" followed by a copy-ready code block.
-  - **API Token**: "Paste your agent's API token to route it through AEGIS."
+  - **Auto-detect**: "Agents.Security detected [Agent Name] running on this system. Tap to connect." (Shown only if an agent is detected.)
+  - **MCP Configuration**: "Add Agents.Security as an MCP middleware. Copy this configuration:" followed by a copy-ready code block.
+  - **API Token**: "Paste your agent's API token to route it through Agents.Security."
 - Each method has a step count indicator: "1 step", "2 steps".
 - "I will do this later" text link at bottom.
 
@@ -1166,7 +1166,7 @@ Onboarding must take under 60 seconds and require zero technical knowledge. The 
 
 After completing (or skipping) any step, the user lands on the Dashboard. If no agent is connected, the Dashboard shows the empty state (Section 3.6) with a prominent "Connect an Agent" card.
 
-The first time an agent action is observed, a brief celebratory moment occurs: the shield icon flashes green, the stats counter increments for the first time, and a toast notification reads: "AEGIS is now monitoring [Agent Name]. You will see every action it takes right here."
+The first time an agent action is observed, a brief celebratory moment occurs: the shield icon flashes green, the stats counter increments for the first time, and a toast notification reads: "Agents.Security is now monitoring [Agent Name]. You will see every action it takes right here."
 
 ---
 
@@ -1174,17 +1174,17 @@ The first time an agent action is observed, a brief celebratory moment occurs: t
 
 ### 14.1 Architecture
 
-AEGIS treats notification channels as out-of-band communication paths: channels that the monitored AI agents cannot access or intercept. This is a security architecture decision, not just a UX convenience. If an AI agent has been compromised or is behaving maliciously, it cannot approve its own actions because the approval request is delivered through a channel the agent does not control.
+Agents.Security treats notification channels as out-of-band communication paths: channels that the monitored AI agents cannot access or intercept. This is a security architecture decision, not just a UX convenience. If an AI agent has been compromised or is behaving maliciously, it cannot approve its own actions because the approval request is delivered through a channel the agent does not control.
 
 ### 14.2 Telegram Integration
 
-**Bot identity:** @AEGISFirewallBot (verified).
+**Bot identity:** @AgentsSecurityBot (verified).
 
 **Connection flow:**
-1. User clicks "Connect Telegram" in AEGIS settings.
-2. AEGIS generates a unique 6-digit linking code with a 10-minute expiry.
-3. User opens Telegram, finds @AEGISFirewallBot, and sends `/link [code]`.
-4. Bot confirms the link and AEGIS settings update to "Connected" state.
+1. User clicks "Connect Telegram" in Agents.Security settings.
+2. Agents.Security generates a unique 6-digit linking code with a 10-minute expiry.
+3. User opens Telegram, finds @AgentsSecurityBot, and sends `/link [code]`.
+4. Bot confirms the link and Agents.Security settings update to "Connected" state.
 
 **Message format for approvals:**
 - Uses Telegram's InlineKeyboardMarkup for action buttons.
@@ -1197,18 +1197,18 @@ AEGIS treats notification channels as out-of-band communication paths: channels 
 - If the auto-deny timer expires before user response, the message is edited to: "AUTO-DENIED (no response within [timeout])".
 
 **Additional Telegram features:**
-- `/status` command: Returns current AEGIS status, connected agents, pending count.
+- `/status` command: Returns current Agents.Security status, connected agents, pending count.
 - `/stats` command: Returns today's summary stats.
-- `/pause` / `/resume` commands: Pauses/resumes AEGIS monitoring.
+- `/pause` / `/resume` commands: Pauses/resumes Agents.Security monitoring.
 
 ### 14.3 Slack Integration
 
-**App identity:** AEGIS Firewall (verified Slack app).
+**App identity:** Agents.Security Firewall (verified Slack app).
 
 **Connection flow:**
-1. User clicks "Connect Slack" in AEGIS settings.
-2. OAuth 2.0 flow: user authorizes AEGIS to post to a selected channel (or DM).
-3. AEGIS posts a confirmation message to the selected channel.
+1. User clicks "Connect Slack" in Agents.Security settings.
+2. OAuth 2.0 flow: user authorizes Agents.Security to post to a selected channel (or DM).
+3. Agents.Security posts a confirmation message to the selected channel.
 
 **Message format for approvals:**
 - Uses Slack Block Kit: Section blocks for context, Divider blocks for separation, Actions blocks for buttons.
@@ -1222,10 +1222,10 @@ AEGIS treats notification channels as out-of-band communication paths: channels 
 ### 14.4 WhatsApp Integration
 
 **Connection flow:**
-1. User clicks "Connect WhatsApp" in AEGIS settings.
+1. User clicks "Connect WhatsApp" in Agents.Security settings.
 2. User enters their phone number.
-3. AEGIS sends a verification code via WhatsApp Business API.
-4. User enters the code in AEGIS.
+3. Agents.Security sends a verification code via WhatsApp Business API.
+4. User enters the code in Agents.Security.
 
 **Message format for approvals:**
 - Uses WhatsApp Business API interactive messages.
@@ -1234,7 +1234,7 @@ AEGIS treats notification channels as out-of-band communication paths: channels 
 
 **Limitations:**
 - WhatsApp does not support inline message editing. Outcome is sent as a follow-up reply.
-- WhatsApp has a 24-hour message window constraint. AEGIS handles this by sending template messages for approvals that arrive outside an active session.
+- WhatsApp has a 24-hour message window constraint. Agents.Security handles this by sending template messages for approvals that arrive outside an active session.
 
 ### 14.5 Cross-Channel Consistency
 
@@ -1251,5 +1251,5 @@ Regardless of channel, the following behaviors are guaranteed:
 ---
 
 *Document version 1.0 -- February 8, 2026*
-*AEGIS: AI Environment Gateway & Intelligent Shield*
+*Agents.Security: AI Environment Gateway & Intelligent Shield*
 *Design System: Dark Sentinel*

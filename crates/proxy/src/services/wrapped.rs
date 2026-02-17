@@ -1,11 +1,11 @@
 //! Sandboxed MCP server wrapper.
 //!
 //! Runs a third-party MCP server as a sandboxed child process.
-//! AEGIS communicates with it via stdio, just like an agent would,
+//! Agents.Security communicates with it via stdio, just like an agent would,
 //! but the child process:
 //! - Has no network access (sandbox Layer 3)
 //! - Has no keychain access (sandbox Layer 3)
-//! - Gets credentials injected by AEGIS (Layer 1)
+//! - Gets credentials injected by Agents.Security (Layer 1)
 
 use anyhow::{Result, Context};
 use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader};
@@ -94,7 +94,7 @@ impl WrappedServer {
                 "protocolVersion": "2024-11-05",
                 "capabilities": {},
                 "clientInfo": {
-                    "name": "aegis-proxy",
+                    "name": "agents-security-proxy",
                     "version": "0.1.0"
                 }
             }

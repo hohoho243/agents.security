@@ -1,6 +1,6 @@
 /** Mock data for development — simulates the Rust backend */
 
-import type { AegisEvent, DailyStats, PendingRequest, LearnedRule } from "./types";
+import type { SecurityEvent, DailyStats, PendingRequest, LearnedRule } from "./types";
 
 export const mockStats: DailyStats = {
   allowed: 342,
@@ -184,7 +184,7 @@ export const mockContextRules: ContextRule[] = [
   },
 ];
 
-export const mockEvents: AegisEvent[] = [
+export const mockEvents: SecurityEvent[] = [
   {
     id: "evt-001",
     timestamp: new Date(Date.now() - 8000).toISOString(),

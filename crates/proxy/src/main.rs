@@ -1,12 +1,12 @@
-//! AEGIS MCP Proxy - AI Environment Gateway & Intelligent Shield
+//! Agents.Security MCP Proxy - AI Environment Gateway & Intelligent Shield
 //!
 //! Three-layer enforcement firewall between AI agents and digital services.
-//! Layer 1: Credential Gatekeeper — AEGIS owns all tokens
+//! Layer 1: Credential Gatekeeper — Agents.Security owns all tokens
 //! Layer 2: Network Blocking — OS firewall prevents agent direct API calls
 //! Layer 3: Process Sandbox — MCP servers run isolated
 //!
 //! Hybrid MCP model:
-//! - Built-in service adapters (filesystem, etc.) — AEGIS calls APIs directly
+//! - Built-in service adapters (filesystem, etc.) — Agents.Security calls APIs directly
 //! - Sandboxed wrappers for third-party MCP servers
 
 mod mcp;
@@ -29,9 +29,9 @@ pub use mcp::message::{McpMessage, McpRequest, McpResponse};
 use enforcement::credentials::CredentialGatekeeper;
 use services::registry::ServiceRegistry;
 
-/// AEGIS proxy configuration
+/// Agents.Security proxy configuration
 #[derive(Debug, Clone, serde::Deserialize, serde::Serialize)]
-pub struct AegisConfig {
+pub struct SecurityConfig {
     /// Sensitivity level: 1 (relaxed) to 10 (paranoid). Default: 5
     pub sensitivity: u8,
     /// Whether to auto-allow requests with risk score below threshold
@@ -50,9 +50,9 @@ pub struct AegisConfig {
 
 #[derive(Debug, Clone, serde::Deserialize, serde::Serialize)]
 pub enum ProxyMode {
-    /// Standalone: AEGIS acts as MCP server using built-in + wrapped services
+    /// Standalone: Agents.Security acts as MCP server using built-in + wrapped services
     Standalone,
-    /// Passthrough: AEGIS wraps a single upstream MCP server (legacy mode)
+    /// Passthrough: Agents.Security wraps a single upstream MCP server (legacy mode)
     Passthrough,
 }
 
@@ -62,7 +62,7 @@ impl Default for ProxyMode {
     }
 }
 
-impl Default for AegisConfig {
+impl Default for SecurityConfig {
     fn default() -> Self {
         Self {
             sensitivity: 5,
@@ -76,26 +76,26 @@ impl Default for AegisConfig {
     }
 }
 
-/// Core AEGIS proxy that wires together all components
-pub struct AegisProxy {
-    pub config: AegisConfig,
+/// Core Agents.Security proxy that wires together all components
+pub struct SecurityProxy {
+    pub config: SecurityConfig,
     pub interceptor: Interceptor,
     pub detection: DetectionEngine,
     pub risk_scorer: RiskScorer,
     pub decision_gate: DecisionGate,
-    pub audit: aegis_audit::AuditLog,
+    pub audit: agents_security_audit::AuditLog,
     pub credentials: CredentialGatekeeper,
     pub services: ServiceRegistry,
     pub enforcement_status: enforcement::EnforcementStatus,
-    pub event_tx: flume::Sender<AegisEvent>,
-    pub event_rx: flume::Receiver<AegisEvent>,
+    pub event_tx: flume::Sender<SecurityEvent>,
+    pub event_rx: flume::Receiver<SecurityEvent>,
     /// Running wrapped MCP servers
     pub wrapped_servers: Arc<Mutex<std::collections::HashMap<String, services::wrapped::WrappedServer>>>,
 }
 
-/// Events emitted by AEGIS for the frontend dashboard
+/// Events emitted by Agents.Security for the frontend dashboard
 #[derive(Debug, Clone, serde::Serialize)]
-pub struct AegisEvent {
+pub struct SecurityEvent {
     pub id: String,
     pub timestamp: chrono::DateTime<chrono::Utc>,
     pub event_type: EventType,
@@ -119,8 +119,8 @@ pub enum EventType {
     ServiceConnected,
 }
 
-impl AegisProxy {
-    pub fn new(config: AegisConfig) -> Result<Self> {
+impl SecurityProxy {
+    pub fn new(config: SecurityConfig) -> Result<Self> {
         let detection = DetectionEngine::new(config.sensitivity);
         let risk_scorer = RiskScorer::new(config.sensitivity);
         let decision_gate = DecisionGate::new(
@@ -129,7 +129,7 @@ impl AegisProxy {
             config.escalation_timeout_secs,
         );
         let interceptor = Interceptor::new();
-        let audit = aegis_audit::AuditLog::open_default()?;
+        let audit = agents_security_audit::AuditLog::open_default()?;
         let credentials = CredentialGatekeeper::new();
         let services = ServiceRegistry::new();
         let enforcement_status = enforcement::init_enforcement()?;
@@ -140,7 +140,7 @@ impl AegisProxy {
             layer1 = enforcement_status.credential_gatekeeper.active,
             layer2 = enforcement_status.network_blocking.enabled,
             layer3 = enforcement_status.process_sandbox.enabled,
-            "AEGIS initialized"
+            "Agents.Security initialized"
         );
 
         Ok(Self {
@@ -275,7 +275,7 @@ impl AegisProxy {
         risk_level: &RiskLevel,
         threats: &[ThreatSignal],
     ) -> Result<()> {
-        let event = AegisEvent {
+        let event = SecurityEvent {
             id: uuid::Uuid::new_v4().to_string(),
             timestamp: chrono::Utc::now(),
             event_type: EventType::ToolCall,
@@ -298,20 +298,20 @@ impl AegisProxy {
 #[tokio::main]
 async fn main() -> Result<()> {
     tracing_subscriber::fmt()
-        .with_env_filter("aegis=info")
+        .with_env_filter("agents_security=info")
         .init();
 
-    info!("AEGIS MCP Proxy starting...");
+    info!("Agents.Security MCP Proxy starting...");
     info!("Three-layer enforcement: credentials + network + sandbox");
 
     let config = load_config()?;
-    let proxy = AegisProxy::new(config.clone())?;
+    let proxy = SecurityProxy::new(config.clone())?;
 
     info!(mode = ?config.mode, sensitivity = config.sensitivity, "Ready");
 
     match config.mode {
         ProxyMode::Standalone => {
-            info!("Running in standalone mode — AEGIS is the MCP server");
+            info!("Running in standalone mode — Agents.Security is the MCP server");
             mcp::stdio::run_standalone_server(proxy).await?;
         }
         ProxyMode::Passthrough => {
@@ -321,7 +321,7 @@ async fn main() -> Result<()> {
                     mcp::stdio::run_stdio_proxy(proxy, cmd, &config.upstream_args).await?;
                 }
                 None => {
-                    error!("Passthrough mode requires upstream_command in aegis.toml");
+                    error!("Passthrough mode requires upstream_command in agents-security.toml");
                     std::process::exit(1);
                 }
             }
@@ -331,17 +331,17 @@ async fn main() -> Result<()> {
     Ok(())
 }
 
-fn load_config() -> Result<AegisConfig> {
+fn load_config() -> Result<SecurityConfig> {
     let config_path = dirs::config_dir()
         .unwrap_or_default()
-        .join("aegis")
-        .join("aegis.toml");
+        .join("agents-security")
+        .join("agents-security.toml");
 
     if config_path.exists() {
         let content = std::fs::read_to_string(&config_path)?;
-        let config: AegisConfig = toml::from_str(&content)?;
+        let config: SecurityConfig = toml::from_str(&content)?;
         Ok(config)
     } else {
-        Ok(AegisConfig::default())
+        Ok(SecurityConfig::default())
     }
 }

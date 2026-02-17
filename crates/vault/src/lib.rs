@@ -1,4 +1,4 @@
-//! AEGIS Credential Vault — secure credential storage and injection.
+//! Agents.Security Credential Vault — secure credential storage and injection.
 //!
 //! Stores OAuth tokens and API keys in the OS keychain.
 //! Injects credentials at the proxy layer so AI agents never see raw tokens.
@@ -120,7 +120,7 @@ impl Vault {
         secret: &str,
     ) -> Result<()> {
         // Store the secret in the backend
-        self.store.set("aegis", id, secret)?;
+        self.store.set("agents-security", id, secret)?;
 
         // Store metadata in memory
         let credential = Credential {
@@ -156,7 +156,7 @@ impl Vault {
         }
 
         // Retrieve the secret from the backend
-        self.store.get("aegis", id)
+        self.store.get("agents-security", id)
     }
 
     /// List all credential metadata (never exposes secrets)
@@ -178,7 +178,7 @@ impl Vault {
 
     /// Delete a credential from both metadata and secret store
     pub fn delete_credential(&self, id: &str) -> Result<()> {
-        self.store.delete("aegis", id)?;
+        self.store.delete("agents-security", id)?;
         self.credentials.lock().unwrap().remove(id);
         info!(id, "Credential deleted");
         Ok(())

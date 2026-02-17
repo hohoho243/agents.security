@@ -1,4 +1,4 @@
-//! AEGIS Tauri Application — bridges Rust backend to React frontend.
+//! Agents.Security Tauri Application — bridges Rust backend to React frontend.
 
 mod commands;
 mod tray;
@@ -7,24 +7,24 @@ use std::sync::Arc;
 use tokio::sync::Mutex;
 use tracing::info;
 
-use aegis_proxy::{AegisProxy, AegisConfig, AegisEvent};
+use agents_security_proxy::{SecurityProxy, SecurityConfig, SecurityEvent};
 
 /// Shared application state accessible from Tauri commands
 pub struct AppState {
-    pub proxy: Arc<Mutex<AegisProxy>>,
-    pub event_rx: flume::Receiver<AegisEvent>,
+    pub proxy: Arc<Mutex<SecurityProxy>>,
+    pub event_rx: flume::Receiver<SecurityEvent>,
 }
 
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     tracing_subscriber::fmt()
-        .with_env_filter("aegis=info")
+        .with_env_filter("agents_security=info")
         .init();
 
-    info!("AEGIS Desktop App starting");
+    info!("Agents.Security Desktop App starting");
 
-    let config = AegisConfig::default();
-    let proxy = AegisProxy::new(config).expect("Failed to initialize AEGIS proxy");
+    let config = SecurityConfig::default();
+    let proxy = SecurityProxy::new(config).expect("Failed to initialize Agents.Security proxy");
     let event_rx = proxy.event_rx.clone();
 
     let state = AppState {
@@ -52,9 +52,9 @@ pub fn run() {
             commands::list_service_credentials,
         ])
         .setup(|_app| {
-            info!("AEGIS ready");
+            info!("Agents.Security ready");
             Ok(())
         })
         .run(tauri::generate_context!())
-        .expect("error running AEGIS");
+        .expect("error running Agents.Security");
 }

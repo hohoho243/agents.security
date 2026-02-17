@@ -41,7 +41,7 @@ export default function App() {
           {/* Logo — just text */}
           <div className="flex items-center gap-2 mr-4">
             <span className="text-[15px] font-semibold tracking-tight text-fg">
-              AEGIS
+              Agents.Security
             </span>
             <span className="w-1.5 h-1.5 bg-allow animate-pulse" />
           </div>

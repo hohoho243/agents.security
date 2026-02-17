@@ -1,4 +1,4 @@
-//! AEGIS Notification Bridge — out-of-band user confirmation.
+//! Agents.Security Notification Bridge — out-of-band user confirmation.
 //!
 //! Sends approval requests via channels NOT controlled by the AI agent
 //! (Telegram, Slack, WhatsApp). Includes anti-circular-dependency detection
@@ -28,7 +28,7 @@ pub struct ApprovalRequest {
     pub resource: Option<String>,
     /// Risk score 0-100
     pub risk_score: u32,
-    /// Why AEGIS flagged this
+    /// Why Agents.Security flagged this
     pub reasoning: String,
     /// Detected threats (human-readable)
     pub threats: Vec<String>,

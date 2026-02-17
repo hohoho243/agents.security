@@ -1,8 +1,8 @@
 //! Layer 1: Credential Gatekeeper
 //!
-//! AEGIS owns all service credentials. AI agents never see raw tokens.
-//! Credentials are stored in the OS keychain with access restricted to the AEGIS process.
-//! When an MCP request needs authentication, AEGIS injects the credential at the proxy layer.
+//! Agents.Security owns all service credentials. AI agents never see raw tokens.
+//! Credentials are stored in the OS keychain with access restricted to the Agents.Security process.
+//! When an MCP request needs authentication, Agents.Security injects the credential at the proxy layer.
 
 use anyhow::{Result, anyhow};
 use serde::{Serialize, Deserialize};
@@ -10,7 +10,7 @@ use std::collections::HashMap;
 use std::sync::Mutex;
 use tracing::{info, warn};
 
-/// A registered service with its credentials managed by AEGIS
+/// A registered service with its credentials managed by Agents.Security
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ServiceCredential {
     /// Service identifier (e.g., "gmail", "github", "metamask")
@@ -74,7 +74,7 @@ impl MemorySecretStore {
 
 impl SecretStore for MemorySecretStore {
     fn get_secret(&self, service_id: &str, key: &str) -> Result<String> {
-        let k = format!("aegis:{}:{}", service_id, key);
+        let k = format!("agents-security:{}:{}", service_id, key);
         self.secrets.lock().unwrap()
             .get(&k)
             .cloned()
@@ -82,19 +82,19 @@ impl SecretStore for MemorySecretStore {
     }
 
     fn set_secret(&self, service_id: &str, key: &str, value: &str) -> Result<()> {
-        let k = format!("aegis:{}:{}", service_id, key);
+        let k = format!("agents-security:{}:{}", service_id, key);
         self.secrets.lock().unwrap().insert(k, value.to_string());
         Ok(())
     }
 
     fn delete_secret(&self, service_id: &str, key: &str) -> Result<()> {
-        let k = format!("aegis:{}:{}", service_id, key);
+        let k = format!("agents-security:{}:{}", service_id, key);
         self.secrets.lock().unwrap().remove(&k);
         Ok(())
     }
 
     fn has_secret(&self, service_id: &str, key: &str) -> bool {
-        let k = format!("aegis:{}:{}", service_id, key);
+        let k = format!("agents-security:{}:{}", service_id, key);
         self.secrets.lock().unwrap().contains_key(&k)
     }
 }
@@ -146,9 +146,9 @@ impl CredentialGatekeeper {
         Ok(())
     }
 
-    /// Get the access token for a service. Called by AEGIS when forwarding
+    /// Get the access token for a service. Called by Agents.Security when forwarding
     /// an approved request to the upstream API.
-    /// Only AEGIS code calls this — agents never get access.
+    /// Only Agents.Security code calls this — agents never get access.
     pub fn get_access_token(&self, service_id: &str) -> Result<String> {
         // Check service is registered and active
         {
@@ -196,7 +196,7 @@ impl CredentialGatekeeper {
     }
 
     /// Inject credentials into an outbound request.
-    /// Called by AEGIS proxy when forwarding to upstream.
+    /// Called by Agents.Security proxy when forwarding to upstream.
     pub fn inject_auth_header(&self, service_id: &str) -> Result<Option<(String, String)>> {
         let services = self.services.lock().unwrap();
         let svc = services.get(service_id)

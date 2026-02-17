@@ -131,7 +131,7 @@ export default function Settings() {
       {/* About */}
       <section className="pb-8">
         <p className="text-[12px] text-fg-faint">
-          AEGIS v0.1.0 — AI Environment Gateway & Intelligent Shield
+          Agents.Security v0.1.0 — AI Environment Gateway & Intelligent Shield
         </p>
       </section>
     </div>

@@ -12,7 +12,7 @@ members = [
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
-authors = ["AEGIS Team"]
+authors = ["Agents.Security Team"]
 
 [workspace.dependencies]
 # Async runtime

@@ -1,4 +1,4 @@
-//! AEGIS Audit Trail — tamper-evident activity logging.
+//! Agents.Security Audit Trail — tamper-evident activity logging.
 //!
 //! Uses SQLite with WAL mode for performance and HMAC-SHA256 hash chains
 //! for tamper detection. Each event's hash includes the previous event's hash,
@@ -42,7 +42,7 @@ impl AuditLog {
     pub fn open_default() -> Result<Self> {
         let db_path = dirs::data_dir()
             .unwrap_or_else(|| std::path::PathBuf::from("."))
-            .join("aegis")
+            .join("agents-security")
             .join("audit.db");
 
         if let Some(parent) = db_path.parent() {

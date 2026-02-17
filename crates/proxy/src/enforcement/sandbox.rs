@@ -104,7 +104,7 @@ fn generate_seatbelt_profile(config: &SandboxConfig) -> String {
     profile.push_str("(allow sysctl-read)\n");
     profile.push_str("(allow mach-lookup)\n");
 
-    // Allow stdio (needed for MCP communication with AEGIS)
+    // Allow stdio (needed for MCP communication with Agents.Security)
     profile.push_str("(allow file-read* file-write* (literal \"/dev/null\"))\n");
     profile.push_str("(allow file-read* file-write* (literal \"/dev/urandom\"))\n");
     profile.push_str("(allow file-read* (subpath \"/usr/lib\"))\n");
@@ -115,7 +115,7 @@ fn generate_seatbelt_profile(config: &SandboxConfig) -> String {
     if config.allow_network {
         profile.push_str("(allow network*)\n");
     } else {
-        // Only allow Unix domain sockets (for local IPC with AEGIS)
+        // Only allow Unix domain sockets (for local IPC with Agents.Security)
         profile.push_str("(allow network-outbound (local unix))\n");
         profile.push_str("(allow network-inbound (local unix))\n");
     }
@@ -187,7 +187,7 @@ fn spawn_unsandboxed(command: &str, args: &[String]) -> Result<tokio::process::C
 /// Generate an AppArmor profile for a sandboxed MCP server
 pub fn generate_apparmor_profile(command: &str, config: &SandboxConfig) -> String {
     let mut profile = format!(
-        "# AEGIS AppArmor profile for sandboxed MCP server\n\
+        "# Agents.Security AppArmor profile for sandboxed MCP server\n\
          #{command} {{\n"
     );
 

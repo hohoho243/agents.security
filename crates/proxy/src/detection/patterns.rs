@@ -1,4 +1,4 @@
-//! Built-in detection patterns for the AEGIS firewall.
+//! Built-in detection patterns for the Agents.Security firewall.
 //! These are the heuristics that detect suspicious content and actions.
 //! No user configuration required — these ship out of the box.
 
@@ -212,7 +212,7 @@ pub fn redact_text(text: &str) -> String {
     ];
 
     for pattern in redact_patterns {
-        result = pattern.replace_all(&result, "[REDACTED by AEGIS]").to_string();
+        result = pattern.replace_all(&result, "[REDACTED by Agents.Security]").to_string();
     }
 
     result

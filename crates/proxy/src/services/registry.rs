@@ -1,8 +1,8 @@
 //! Service Registry — manages which services are available and how they're connected.
 //!
 //! Each service is either:
-//! - Built-in: AEGIS implements the tools directly
-//! - Wrapped: A third-party MCP server runs sandboxed, with AEGIS proxying
+//! - Built-in: Agents.Security implements the tools directly
+//! - Wrapped: A third-party MCP server runs sandboxed, with Agents.Security proxying
 
 use anyhow::{Result, anyhow};
 use serde::{Serialize, Deserialize};
@@ -29,7 +29,7 @@ pub struct Service {
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub enum ConnectionType {
-    /// Built-in: AEGIS implements the tools directly
+    /// Built-in: Agents.Security implements the tools directly
     BuiltIn,
     /// Wrapped: Third-party MCP server as sandboxed child process
     Wrapped {

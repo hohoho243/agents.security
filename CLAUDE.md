@@ -37,10 +37,10 @@ The first milestone is to design coneptually and visually this system and get co
 The PRIMARY view must be a real-time process monitor for AI agent activity, inspired by SysInternals Process Monitor / Process Explorer:
 - **Live scrolling table** of every tool call as it happens — columns: timestamp, agent, tool, resource, verdict, risk score, duration
 - **Color-coded rows** by verdict: green tint for allowed, red tint for blocked, yellow tint for pending
-- Each row is expandable to show: full arguments, AEGIS reasoning, matched rules, the original user prompt that caused the action
+- Each row is expandable to show: full arguments, Agents.Security reasoning, matched rules, the original user prompt that caused the action
 - **Auto-scroll with pause** — new events appear at top, user can pause to inspect
-- Feels like watching a live system — the dopamine comes from SEEING your agent work in real-time and knowing AEGIS is protecting you
-- Must show the USER PROMPT that triggered each agent action — users need to see "I asked X, agent did Y, AEGIS decided Z"
+- Feels like watching a live system — the dopamine comes from SEEING your agent work in real-time and knowing Agents.Security is protecting you
+- Must show the USER PROMPT that triggered each agent action — users need to see "I asked X, agent did Y, Agents.Security decided Z"
 
 ### 2. Topology / Connection Graph (SVG)
 A visual topology chart showing the agent-to-service connection map:
@@ -59,13 +59,13 @@ Users define rules in plain text/prompt format organized by context:
 - Input: single text field where users type rules like "never allow spending more than $100 a day from my card"
 - Each rule shows: active toggle, context badge, rule text, hit count, remove button
 - Filter by context via tabs
-- NO form fields, NO dropdowns for rule creation — just a text input. AEGIS interprets the intent.
+- NO form fields, NO dropdowns for rule creation — just a text input. Agents.Security interprets the intent.
 
 ### 4. Approval Cards
-When AEGIS escalates a request for user approval:
+When Agents.Security escalates a request for user approval:
 - Show WHAT the user originally asked (the prompt that triggered the action)
 - Show WHAT the agent is trying to do (tool + resource)
-- Show WHY AEGIS flagged it (reasoning + matched rule)
+- Show WHY Agents.Security flagged it (reasoning + matched rule)
 - Three buttons: DENY | ALLOW ONCE | ALWAYS ALLOW (creates learned rule)
 - Sharp edges, no decoration, clear typography hierarchy
 

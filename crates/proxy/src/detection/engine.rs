@@ -1,4 +1,4 @@
-//! AEGIS Detection Engine — the firewall brain.
+//! Agents.Security Detection Engine — the firewall brain.
 //!
 //! Works like a network firewall: inspects all traffic through built-in
 //! heuristics. No user configuration needed. Detects suspicious patterns

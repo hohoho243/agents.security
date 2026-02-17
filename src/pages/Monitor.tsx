@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, useMemo } from "react";
 import { getRecentEvents, getPendingApprovals, resolveApproval, getAgents } from "../lib/api";
-import type { AegisEvent, PendingRequest, Agent, ServiceConnection } from "../lib/types";
+import type { SecurityEvent, PendingRequest, Agent, ServiceConnection } from "../lib/types";
 
 // ── Helpers ────────────────────────────────────────
 
@@ -179,7 +179,7 @@ interface Props {
 
 export default function Monitor({ showAllAgents, selectedAgent }: Props) {
   const [agents, setAgents] = useState<Agent[]>([]);
-  const [events, setEvents] = useState<AegisEvent[]>([]);
+  const [events, setEvents] = useState<SecurityEvent[]>([]);
   const [pending, setPending] = useState<PendingRequest[]>([]);
   const [expandedId, setExpandedId] = useState<string | null>(null);
   const [paused, setPaused] = useState(false);

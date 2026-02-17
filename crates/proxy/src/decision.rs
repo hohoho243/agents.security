@@ -125,7 +125,7 @@ fn format_escalation_reasoning(risk: &RiskScore, threats: &[ThreatSignal]) -> St
         parts.push(format!("- {}", threat.explanation));
     }
     if threats.is_empty() {
-        parts.push("This action has inherent risk and AEGIS wants to confirm it with you.".to_string());
+        parts.push("This action has inherent risk and Agents.Security wants to confirm it with you.".to_string());
     }
     parts.join("\n")
 }

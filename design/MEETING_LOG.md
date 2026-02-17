@@ -1,4 +1,4 @@
-# AEGIS Team Meeting Log
+# Agents.Security Team Meeting Log
 
 ## Meeting #1 — Kickoff & Problem Definition
 **Date:** 2026-01-20
@@ -33,7 +33,7 @@
 
 ### Discussion
 
-**Security Architect:** The proxy must be fail-closed. If AEGIS crashes, no requests get through. We also need credential separation — tokens should never be visible to the AI agent process.
+**Security Architect:** The proxy must be fail-closed. If Agents.Security crashes, no requests get through. We also need credential separation — tokens should never be visible to the AI agent process.
 
 **Backend Engineer:** I propose a Tauri 2.0 app. Rust backend for the proxy and policy engine, React frontend for the dashboard. Tauri gives us 10x smaller binaries than Electron, capability-based security, and native OS integration for keychain access.
 
@@ -87,28 +87,28 @@
 
 ### Discussion
 
-**UX Designer:** When AEGIS escalates a request, the user sees an approval card. This is the most critical interaction in the product. It needs to be:
+**UX Designer:** When Agents.Security escalates a request, the user sees an approval card. This is the most critical interaction in the product. It needs to be:
 1. **Informative** — what is the agent doing, why is it suspicious
 2. **Actionable** — clear buttons, no ambiguity
 3. **Fast** — user should be able to decide in under 5 seconds
 
 **Frontend Engineer:** I propose three buttons: DENY (red), ALLOW ONCE (blue), ALWAYS ALLOW (ghost/subtle). The "Always" option creates a learned rule. We also show a countdown timer — if the user doesn't respond, it auto-denies.
 
-**UX Architect:** The card needs to work in three contexts: (1) In the AEGIS dashboard, (2) As a Telegram message, (3) As a Slack message. Same information, adapted to each platform's formatting.
+**UX Architect:** The card needs to work in three contexts: (1) In the Agents.Security dashboard, (2) As a Telegram message, (3) As a Slack message. Same information, adapted to each platform's formatting.
 
 **UX Designer:** Each card shows:
 - Agent name (who is asking)
 - Tool being called (what they want to do)
 - Target resource (where they're accessing)
 - Risk score bar (visual)
-- "Why AEGIS flagged this" — the reasoning in plain language
+- "Why Agents.Security flagged this" — the reasoning in plain language
 - Threat badges (specific detections)
 
 ### Decisions
 - Three-button approval: DENY / ALLOW ONCE / ALWAYS ALLOW
 - Countdown timer with auto-deny on timeout
 - Same card format across all channels
-- Plain-language reasoning ("Why AEGIS flagged this")
+- Plain-language reasoning ("Why Agents.Security flagged this")
 
 ---
 
@@ -124,8 +124,8 @@
 
 **Analytics:** Three mechanics tested well:
 1. **Threat counter** — animated odometer showing blocked threats. Users check it compulsively, like checking step counts on a fitness tracker.
-2. **Weekly report** — Spotify Wrapped-style shareable card. "This week, AEGIS blocked 133 threats from 4 AI agents. Your top threat: ClawBot tried to access your SSH keys 12 times."
-3. **Community comparison** — "You're more secure than 73% of AEGIS users." Creates competitive motivation.
+2. **Weekly report** — Spotify Wrapped-style shareable card. "This week, Agents.Security blocked 133 threats from 4 AI agents. Your top threat: ClawBot tried to access your SSH keys 12 times."
+3. **Community comparison** — "You're more secure than 73% of Agents.Security users." Creates competitive motivation.
 
 **PM:** What about the onboarding hook?
 

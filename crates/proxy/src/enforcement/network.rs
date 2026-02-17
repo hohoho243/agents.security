@@ -1,7 +1,7 @@
 //! Layer 2: Network-Level Blocking
 //!
 //! Generates and applies OS firewall rules that prevent AI agent processes
-//! from making direct outbound API calls. Only the AEGIS process is allowed
+//! from making direct outbound API calls. Only the Agents.Security process is allowed
 //! to reach external service endpoints.
 //!
 //! Linux: iptables/nftables (owner match)
@@ -108,7 +108,7 @@ fn generate_linux_rules(target: &BlockTarget, _services: &[String]) -> Vec<Strin
         "iptables -A OUTPUT {} -p tcp --dport 80 -j REJECT --reject-with tcp-reset",
         owner_match
     ));
-    // Allow loopback (agent can still talk to AEGIS locally)
+    // Allow loopback (agent can still talk to Agents.Security locally)
     rules.push(format!(
         "iptables -I OUTPUT {} -o lo -j ACCEPT",
         owner_match

@@ -1,4 +1,4 @@
-# AEGIS Architecture Document
+# Agents.Security Architecture Document
 
 **AI Environment Gateway & Intelligent Shield**
 
@@ -29,12 +29,12 @@ Status: Active Development
 
 ## 1. Executive Summary
 
-AEGIS is a **local-first desktop firewall** that sits between AI agents and the services they access. It intercepts Model Context Protocol (MCP) traffic, inspects it with built-in heuristics, and either allows, blocks, or escalates suspicious requests to the user through out-of-band channels.
+Agents.Security is a **local-first desktop firewall** that sits between AI agents and the services they access. It intercepts Model Context Protocol (MCP) traffic, inspects it with built-in heuristics, and either allows, blocks, or escalates suspicious requests to the user through out-of-band channels.
 
-AEGIS is explicitly **not** an access control list (ACL) system. It is a firewall. The distinction is fundamental:
+Agents.Security is explicitly **not** an access control list (ACL) system. It is a firewall. The distinction is fundamental:
 
 - **ACL approach (rejected):** User writes rules like "allow Gmail read but block Gmail send." This requires technical knowledge, breaks on new tools, and creates a false sense of security through configuration.
-- **Firewall approach (adopted):** AEGIS ships with built-in heuristic detection for OTPs, passwords, API keys, seed phrases, credit cards, SSNs, private keys, and financial/medical data. It pattern-matches all traffic automatically. The only user-facing control is a sensitivity slider (1-10). No rules. No configuration. Just a dial.
+- **Firewall approach (adopted):** Agents.Security ships with built-in heuristic detection for OTPs, passwords, API keys, seed phrases, credit cards, SSNs, private keys, and financial/medical data. It pattern-matches all traffic automatically. The only user-facing control is a sensitivity slider (1-10). No rules. No configuration. Just a dial.
 
 The system is built as a Tauri 2.0 desktop application with a Rust backend and React frontend. It runs entirely on the user's machine. No cloud dependency. No telemetry. No accounts.
 
@@ -44,21 +44,21 @@ The system is built as a Tauri 2.0 desktop application with a Rust backend and R
 
 ### 2.1 Firewall, Not ACL
 
-Traditional security products ask users to configure rules. AEGIS rejects this. The product ships with detection patterns that identify sensitive data categories automatically. Users control only how aggressively AEGIS flags content, via a single sensitivity slider.
+Traditional security products ask users to configure rules. Agents.Security rejects this. The product ships with detection patterns that identify sensitive data categories automatically. Users control only how aggressively Agents.Security flags content, via a single sensitivity slider.
 
 This decision is grounded in the observation that the vast majority of users are non-technical and will never write an ACL rule, but every user understands "more paranoid / less paranoid."
 
 ### 2.2 Fail-Closed
 
-Every error path in AEGIS results in DENY. If the detection engine crashes, the request is blocked. If the notification channel times out, the request is blocked. If the audit log cannot write, the request is blocked. There is no path through which a failure mode results in an unintended ALLOW.
+Every error path in Agents.Security results in DENY. If the detection engine crashes, the request is blocked. If the notification channel times out, the request is blocked. If the audit log cannot write, the request is blocked. There is no path through which a failure mode results in an unintended ALLOW.
 
 ### 2.3 Out-of-Band Confirmation
 
-When AEGIS is uncertain, it asks the user through a channel the AI agent cannot control: Telegram, Slack, WhatsApp, or the AEGIS desktop dashboard. This prevents a compromised or manipulated agent from approving its own requests.
+When Agents.Security is uncertain, it asks the user through a channel the AI agent cannot control: Telegram, Slack, WhatsApp, or the Agents.Security desktop dashboard. This prevents a compromised or manipulated agent from approving its own requests.
 
 ### 2.4 Zero Configuration
 
-A new user installs AEGIS, connects it as an MCP proxy, and is immediately protected with default sensitivity 5. No setup wizard. No rule authoring. No threat model required.
+A new user installs Agents.Security, connects it as an MCP proxy, and is immediately protected with default sensitivity 5. No setup wizard. No rule authoring. No threat model required.
 
 ### 2.5 Transparency as the Product
 
@@ -72,7 +72,7 @@ The primary value proposition is visibility. Users see every tool call, every ri
 
 ```
 +------------------------------------------------------------------+
-|                        AEGIS Desktop App                          |
+|                        Agents.Security Desktop App                          |
 |                        (Tauri 2.0 Shell)                          |
 |                                                                   |
 |  +-------------------+              +-------------------------+   |
@@ -103,10 +103,10 @@ The primary value proposition is visibility. Users see every tool call, every ri
 
 ### 3.2 MCP Proxy Position
 
-AEGIS sits inline on the MCP transport between agents and servers:
+Agents.Security sits inline on the MCP transport between agents and servers:
 
 ```
-  AI Agent                    AEGIS                     MCP Server
+  AI Agent                    Agents.Security                     MCP Server
   (client)                   (proxy)                    (upstream)
      |                          |                           |
      |--- tools/call -------->>|                           |
@@ -137,12 +137,12 @@ AEGIS sits inline on the MCP transport between agents and servers:
 The Rust backend is organized as a Cargo workspace with four crates plus the Tauri application shell:
 
 ```
-aegis/
+agents-security/
   Cargo.toml                    (workspace root)
   crates/
     proxy/                      (core firewall logic)
       src/
-        main.rs                 (AegisProxy, AegisConfig, AegisEvent)
+        main.rs                 (SecurityProxy, SecurityConfig, SecurityEvent)
         mcp/
           message.rs            (McpMessage, McpRequest, McpResponse)
           stdio.rs              (stdio transport proxy)
@@ -281,13 +281,13 @@ MCP responses from upstream servers pass through a separate filtering pipeline b
          v
   +------+------+
   | 3. REDACT   |  DetectionEngine::redact_response()
-  | Scan text   |  - OTPs -> [REDACTED by AEGIS]
-  | blocks for  |  - Passwords -> [REDACTED by AEGIS]
-  | sensitive   |  - API keys -> [REDACTED by AEGIS]
-  | content     |  - Credit cards -> [REDACTED by AEGIS]
-  |             |  - SSNs -> [REDACTED by AEGIS]
-  |             |  - Private keys -> [REDACTED by AEGIS]
-  |             |  - Bank accounts -> [REDACTED by AEGIS]
+  | Scan text   |  - OTPs -> [REDACTED by Agents.Security]
+  | blocks for  |  - Passwords -> [REDACTED by Agents.Security]
+  | sensitive   |  - API keys -> [REDACTED by Agents.Security]
+  | content     |  - Credit cards -> [REDACTED by Agents.Security]
+  |             |  - SSNs -> [REDACTED by Agents.Security]
+  |             |  - Private keys -> [REDACTED by Agents.Security]
+  |             |  - Bank accounts -> [REDACTED by Agents.Security]
   +------+------+
          |
          v
@@ -384,15 +384,15 @@ The MCP Proxy is the core component. It implements a transparent man-in-the-midd
 The stdio proxy spawns the upstream MCP server as a child process, connecting via piped stdin/stdout. A `tokio::select!` loop handles bidirectional message forwarding:
 
 ```
-  Agent stdin  ----->  AEGIS  -----> Child stdin (upstream MCP)
-  Agent stdout <-----  AEGIS  <----- Child stdout (upstream MCP)
+  Agent stdin  ----->  Agents.Security  -----> Child stdin (upstream MCP)
+  Agent stdout <-----  Agents.Security  <----- Child stdout (upstream MCP)
                         |
                   Child stderr -> inherited (visible in terminal)
 ```
 
 **Message types handled:**
 
-| Message Type | Direction | AEGIS Behavior |
+| Message Type | Direction | Agents.Security Behavior |
 |--------------|-----------|----------------|
 | `tools/call` request | Agent -> Server | Full firewall inspection |
 | `tools/call` response | Server -> Agent | Content redaction |
@@ -403,7 +403,7 @@ The stdio proxy spawns the upstream MCP server as a child process, connecting vi
 
 **Blocked request handling:**
 
-When a request is blocked, AEGIS returns a JSON-RPC error to the agent with a custom error code:
+When a request is blocked, Agents.Security returns a JSON-RPC error to the agent with a custom error code:
 
 - `-32001`: Request blocked (with reason in the message)
 - `-32002`: Request pending user approval (agent should retry)
@@ -580,7 +580,7 @@ The notification bridge sends approval requests to users through out-of-band cha
 
 **Anti-circular-dependency protection:**
 
-The bridge prevents the AI from intercepting its own approval requests. If an AI agent is accessing a Gmail MCP server and the notification channel is email/Gmail, AEGIS will not use that channel:
+The bridge prevents the AI from intercepting its own approval requests. If an AI agent is accessing a Gmail MCP server and the notification channel is email/Gmail, Agents.Security will not use that channel:
 
 ```
 Conflict pairs:
@@ -599,11 +599,11 @@ Each approval request includes a single-use cryptographic token (UUID v4). Token
 
 **Channel fallback:**
 
-If the primary notification channel fails, the bridge attempts fallback channels in order. If all channels fail, the approval request appears only in the AEGIS dashboard.
+If the primary notification channel fails, the bridge attempts fallback channels in order. If all channels fail, the approval request appears only in the Agents.Security dashboard.
 
 ### 6.7 Audit Log (`crates/audit`)
 
-The audit log provides tamper-evident, append-only logging of all AEGIS events.
+The audit log provides tamper-evident, append-only logging of all Agents.Security events.
 
 **Storage:** SQLite with WAL (Write-Ahead Logging) mode.
 
@@ -717,7 +717,7 @@ The IPC bridge exposes Rust backend functionality to the React frontend via Taur
 | Command | Input | Output | Description |
 |---------|-------|--------|-------------|
 | `get_stats` | -- | `StatsResponse` | Today's allowed/blocked/escalated counts |
-| `get_recent_events` | `limit?: u32` | `Vec<AegisEvent>` | Recent activity events (default 50) |
+| `get_recent_events` | `limit?: u32` | `Vec<SecurityEvent>` | Recent activity events (default 50) |
 | `get_pending_approvals` | -- | `Vec<PendingRequest>` | Requests awaiting user decision |
 | `resolve_approval` | `request_id, approved, remember` | `bool` | Resolve a pending approval |
 | `get_sensitivity` | -- | `u8` | Current sensitivity level (1-10) |
@@ -729,8 +729,8 @@ The IPC bridge exposes Rust backend functionality to the React frontend via Taur
 **State sharing:**
 
 All commands receive `State<AppState>` which contains:
-- `proxy: Arc<Mutex<AegisProxy>>` -- shared proxy instance
-- `event_rx: flume::Receiver<AegisEvent>` -- real-time event stream
+- `proxy: Arc<Mutex<SecurityProxy>>` -- shared proxy instance
+- `event_rx: flume::Receiver<SecurityEvent>` -- real-time event stream
 
 The `set_sensitivity` command hot-reloads both the `DetectionEngine` and `RiskScorer` with the new sensitivity value. No restart required.
 
@@ -796,7 +796,7 @@ The `set_sensitivity` command hot-reloads both the `DetectionEngine` and `RiskSc
 
 ### 8.1 Threat Model
 
-AEGIS defends against the following threats:
+Agents.Security defends against the following threats:
 
 | Threat | Mitigation |
 |--------|------------|
@@ -816,7 +816,7 @@ AEGIS defends against the following threats:
   UNTRUSTED                    TRUSTED                    UNTRUSTED
 +----------------+     +------------------+     +------------------+
 |                |     |                  |     |                  |
-|   AI Agent     |     |     AEGIS        |     |   MCP Server     |
+|   AI Agent     |     |     Agents.Security        |     |   MCP Server     |
 |   (Claude Code |     |   (this app)     |     |   (upstream)     |
 |    Cursor      |     |                  |     |                  |
 |    OpenClaw)   |     |   User trusts    |     |   May return     |
@@ -825,7 +825,7 @@ AEGIS defends against the following threats:
 |   manipulated  |     |                  |     |                  |
 +-------+--------+     +--------+---------+     +--------+---------+
         |                       |                         |
-        |     AEGIS inspects    |     AEGIS inspects      |
+        |     Agents.Security inspects    |     Agents.Security inspects      |
         |     all outbound      |     all inbound         |
         +-----> requests -------+-----> responses --------+
 ```
@@ -833,7 +833,7 @@ AEGIS defends against the following threats:
 ### 8.3 Credential Separation
 
 ```
-  AI Agent             AEGIS Proxy              OS Keychain
+  AI Agent             Agents.Security Proxy              OS Keychain
      |                     |                        |
      |-- tools/call ------>|                        |
      |   (no creds)        |-- inject creds ------->|
@@ -846,7 +846,7 @@ AEGIS defends against the following threats:
      |   (no creds)        |                        |
 ```
 
-AI agents never handle raw credentials. AEGIS retrieves them from the OS keychain at the proxy layer and injects them into outbound requests. Responses are filtered to remove any credential material before reaching the agent.
+AI agents never handle raw credentials. Agents.Security retrieves them from the OS keychain at the proxy layer and injects them into outbound requests. Responses are filtered to remove any credential material before reaching the agent.
 
 ### 8.4 Content Security Policy
 
@@ -905,7 +905,7 @@ src/
     AgentCard.tsx         -- Per-agent activity summary
     RiskBadge.tsx         -- Color-coded risk level indicator
   hooks/
-    (planned: useAegisEvents, useSensitivity)
+    (planned: useSecurityEvents, useSensitivity)
   lib/
     api.ts                -- Tauri invoke() wrappers
     types.ts              -- TypeScript types mirroring Rust structs
@@ -949,7 +949,7 @@ TypeScript types in `src/lib/types.ts` mirror the Rust struct definitions:
 |-----------|----------------|
 | `RiskLevel` enum | `"Safe" \| "Moderate" \| "High" \| "Critical"` |
 | `Verdict` enum | `"Allow" \| "Block" \| "Escalate"` |
-| `AegisEvent` struct | `AegisEvent` interface |
+| `SecurityEvent` struct | `SecurityEvent` interface |
 | `ThreatSignal` struct | `ThreatSignal` interface |
 | `PendingRequest` struct | `PendingRequest` interface |
 | `LearnedRule` struct | `LearnedRule` interface |
@@ -962,21 +962,21 @@ TypeScript types in `src/lib/types.ts` mirror the Rust struct definitions:
 
 ### 10.1 Distribution
 
-AEGIS is distributed as a native desktop application for each platform:
+Agents.Security is distributed as a native desktop application for each platform:
 
 ```
-macOS:    AEGIS.dmg        (universal binary: aarch64 + x86_64)
-Windows:  AEGIS-setup.exe  (NSIS installer or MSI)
-Linux:    aegis.AppImage   (portable)
-          aegis.deb        (Debian/Ubuntu)
-          aegis.rpm        (Fedora/RHEL)
+macOS:    Agents.Security.dmg        (universal binary: aarch64 + x86_64)
+Windows:  Agents.Security-setup.exe  (NSIS installer or MSI)
+Linux:    agents-security.AppImage   (portable)
+          agents-security.deb        (Debian/Ubuntu)
+          agents-security.rpm        (Fedora/RHEL)
 ```
 
 ### 10.2 MCP Proxy Integration
 
-Users configure their AI agent to use AEGIS as the MCP server, with AEGIS proxying to the real server:
+Users configure their AI agent to use Agents.Security as the MCP server, with Agents.Security proxying to the real server:
 
-**Before AEGIS:**
+**Before Agents.Security:**
 ```json
 {
   "mcpServers": {
@@ -988,23 +988,23 @@ Users configure their AI agent to use AEGIS as the MCP server, with AEGIS proxyi
 }
 ```
 
-**After AEGIS:**
+**After Agents.Security:**
 ```json
 {
   "mcpServers": {
     "gmail": {
-      "command": "aegis-proxy",
+      "command": "agents-security-proxy",
       "args": ["--upstream", "npx", "--", "@anthropic/mcp-gmail"]
     }
   }
 }
 ```
 
-AEGIS transparently wraps any MCP server. The agent is unaware of the proxy (aside from receiving `-32001` and `-32002` error codes when requests are blocked or pending).
+Agents.Security transparently wraps any MCP server. The agent is unaware of the proxy (aside from receiving `-32001` and `-32002` error codes when requests are blocked or pending).
 
 ### 10.3 System Tray
 
-AEGIS runs as a system tray application with a status icon:
+Agents.Security runs as a system tray application with a status icon:
 
 | Icon State | Meaning |
 |------------|---------|
@@ -1021,10 +1021,10 @@ Clicking the tray icon opens the dashboard. The application does not require a v
 
 ### 11.1 Configuration File
 
-Location: `$XDG_CONFIG_HOME/aegis/aegis.toml` (Linux), `~/Library/Application Support/aegis/aegis.toml` (macOS), `%APPDATA%/aegis/aegis.toml` (Windows).
+Location: `$XDG_CONFIG_HOME/agents-security/agents-security.toml` (Linux), `~/Library/Application Support/agents-security/agents-security.toml` (macOS), `%APPDATA%/agents-security/agents-security.toml` (Windows).
 
 ```toml
-# AEGIS Configuration
+# Agents.Security Configuration
 
 # Sensitivity level: 1 (relaxed) to 10 (paranoid). Default: 5
 sensitivity = 5
@@ -1061,8 +1061,8 @@ upstream_args = ["@anthropic/mcp-gmail"]
 
 | Data | Location | Format |
 |------|----------|--------|
-| Configuration | `$CONFIG_DIR/aegis/aegis.toml` | TOML |
-| Audit log | `$DATA_DIR/aegis/audit.db` | SQLite (WAL mode) |
+| Configuration | `$CONFIG_DIR/agents-security/agents-security.toml` | TOML |
+| Audit log | `$DATA_DIR/agents-security/audit.db` | SQLite (WAL mode) |
 | Credentials (metadata) | In-memory (process lifetime) | Rust HashMap |
 | Credentials (secrets) | OS Keychain | Platform-native |
 | Learned rules | In-memory (process lifetime) | Rust Vec |
@@ -1140,13 +1140,13 @@ The current implementation supports stdio transport only. HTTP/SSE transport wil
 
 **Decision:** One slider (1-10) controls all detection sensitivity.
 
-**Rationale:** User research shows that most users cannot distinguish between 13 detection categories and would not know how to configure them individually. A single "how paranoid should AEGIS be?" control maps to user intent directly. Power users who want granularity can view and delete learned rules.
+**Rationale:** User research shows that most users cannot distinguish between 13 detection categories and would not know how to configure them individually. A single "how paranoid should Agents.Security be?" control maps to user intent directly. Power users who want granularity can view and delete learned rules.
 
 ### 14.3 Why Local-First?
 
 **Decision:** No cloud backend. Everything runs on the user's machine.
 
-**Rationale:** AEGIS inspects the most sensitive data a user has: credentials, emails, financial information, medical records. Sending this data to a cloud service for inspection would be a bigger security risk than not having AEGIS at all. Local-first also means zero latency for the detection pipeline and no account/subscription friction.
+**Rationale:** Agents.Security inspects the most sensitive data a user has: credentials, emails, financial information, medical records. Sending this data to a cloud service for inspection would be a bigger security risk than not having Agents.Security at all. Local-first also means zero latency for the detection pipeline and no account/subscription friction.
 
 ### 14.4 Why Tauri Over Electron?
 
@@ -1164,26 +1164,26 @@ The current implementation supports stdio transport only. HTTP/SSE transport wil
 
 **Decision:** Approvals go through Telegram/Slack/WhatsApp, not through the AI agent's own interface.
 
-**Rationale:** If an AI agent is compromised or manipulated (e.g., prompt injection), it could simulate user approval in its own UI. By routing approval through a channel the AI cannot access or control, AEGIS ensures the human user is actually making the decision.
+**Rationale:** If an AI agent is compromised or manipulated (e.g., prompt injection), it could simulate user approval in its own UI. By routing approval through a channel the AI cannot access or control, Agents.Security ensures the human user is actually making the decision.
 
 ### 14.7 Why Fail-Closed?
 
 **Decision:** All error paths result in DENY.
 
-**Rationale:** The alternative (fail-open) means that a crash, timeout, or bug in AEGIS would leave the user's assets unprotected. In a security product, the cost of a false negative (allowing a malicious action) is far higher than the cost of a false positive (blocking a legitimate action). The agent receives a clear error message and can retry.
+**Rationale:** The alternative (fail-open) means that a crash, timeout, or bug in Agents.Security would leave the user's assets unprotected. In a security product, the cost of a false negative (allowing a malicious action) is far higher than the cost of a false positive (blocking a legitimate action). The agent receives a clear error message and can retry.
 
 ### 14.8 Why Response Filtering?
 
-**Decision:** AEGIS redacts sensitive content from MCP responses before they reach agents.
+**Decision:** Agents.Security redacts sensitive content from MCP responses before they reach agents.
 
-**Rationale:** Even when a request is legitimately allowed (e.g., "read my latest emails"), the response may contain sensitive data the agent should not see (e.g., an OTP code in one of those emails). Response filtering applies the same heuristic patterns to outbound data, replacing detected content with `[REDACTED by AEGIS]`.
+**Rationale:** Even when a request is legitimately allowed (e.g., "read my latest emails"), the response may contain sensitive data the agent should not see (e.g., an OTP code in one of those emails). Response filtering applies the same heuristic patterns to outbound data, replacing detected content with `[REDACTED by Agents.Security]`.
 
 ### 14.9 Why Learned Rules Are Hidden?
 
 **Decision:** Rules created by "Allow Always" decisions are hidden by default, visible only in Settings for power users.
 
-**Rationale:** Exposing rules in the main UI would turn AEGIS into the ACL system it explicitly is not. The learned rules exist as an optimization to prevent repeated escalation for the same action. If a user wants to undo a "remember" decision, they can find and delete the rule in Settings. But the default experience remains zero-configuration.
+**Rationale:** Exposing rules in the main UI would turn Agents.Security into the ACL system it explicitly is not. The learned rules exist as an optimization to prevent repeated escalation for the same action. If a user wants to undo a "remember" decision, they can find and delete the rule in Settings. But the default experience remains zero-configuration.
 
 ---
 
-*This document describes AEGIS version 0.1.0. Architecture decisions are subject to revision as the product evolves through user research and real-world deployment feedback.*
+*This document describes Agents.Security version 0.1.0. Architecture decisions are subject to revision as the product evolves through user research and real-world deployment feedback.*

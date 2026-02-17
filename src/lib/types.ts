@@ -4,7 +4,7 @@ export type RiskLevel = "Safe" | "Moderate" | "High" | "Critical";
 export type Verdict = "Allow" | "Block" | "Escalate";
 export type EventType = "ToolCall" | "ToolResponse" | "Escalation" | "UserDecision" | "PolicyUpdate";
 
-export interface AegisEvent {
+export interface SecurityEvent {
   id: string;
   timestamp: string;
   event_type: EventType;

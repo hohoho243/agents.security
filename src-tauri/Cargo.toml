@@ -1,5 +1,5 @@
 [package]
-name = "aegis-app"
+name = "agents-security-app"
 version.workspace = true
 edition.workspace = true
 
@@ -14,10 +14,10 @@ chrono.workspace = true
 uuid.workspace = true
 flume.workspace = true
 
-aegis-proxy = { path = "../crates/proxy" }
-aegis-vault = { path = "../crates/vault" }
-aegis-notifier = { path = "../crates/notifier" }
-aegis-audit = { path = "../crates/audit" }
+agents-security-proxy = { path = "../crates/proxy" }
+agents-security-vault = { path = "../crates/vault" }
+agents-security-notifier = { path = "../crates/notifier" }
+agents-security-audit = { path = "../crates/audit" }
 
 tauri = { version = "2", features = ["tray-icon"] }
 tauri-plugin-shell = "2"
@@ -26,6 +26,6 @@ tauri-plugin-shell = "2"
 tauri-build = { version = "2", features = [] }
 
 [lib]
-name = "aegis_app_lib"
+name = "agents_security_app_lib"
 crate-type = ["staticlib", "cdylib", "rlib"]
 path = "src/lib.rs"

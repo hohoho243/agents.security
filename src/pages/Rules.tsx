@@ -65,7 +65,7 @@ export default function Rules() {
           Rules
         </h2>
         <p className="text-[13px] text-fg-secondary leading-relaxed">
-          Tell AEGIS what to protect in plain language. These rules override automatic detection.
+          Tell Agents.Security what to protect in plain language. These rules override automatic detection.
         </p>
       </div>
 

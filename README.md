@@ -1,16 +1,16 @@
-# AEGIS — AI Environment Gateway & Intelligent Shield
+# Agents.Security — AI Environment Gateway & Intelligent Shield
 
-A local-first desktop firewall that sits between AI agents and the services they access. AEGIS intercepts MCP (Model Context Protocol) traffic, inspects it with built-in heuristics, and blocks or escalates suspicious requests — all without configuration.
+A local-first desktop firewall that sits between AI agents and the services they access. Agents.Security intercepts MCP (Model Context Protocol) traffic, inspects it with built-in heuristics, and blocks or escalates suspicious requests — all without configuration.
 
 ```
-AI Agent ──MCP──► AEGIS Proxy ──MCP──► MCP Server ──► Service
+AI Agent ──MCP──► Agents.Security Proxy ──MCP──► MCP Server ──► Service
                       │
                  [Inspect & Decide]
                       │
                  Allow / Block / Escalate
 ```
 
-## Why AEGIS
+## Why Agents.Security
 
 AI agents (Claude Code, OpenClaw, ClawBot, MoltBot, Cursor) need access to your email, files, APIs, crypto wallets, and messaging services. But giving an AI full, unrestricted access to these services is dangerous:
 
@@ -19,7 +19,7 @@ AI agents (Claude Code, OpenClaw, ClawBot, MoltBot, Cursor) need access to your 
 - An agent with messaging access can send messages as you
 - A compromised agent can exfiltrate credentials to external servers
 
-AEGIS solves this by inspecting every tool call in real time. No rules to write. No configuration needed. Install it, connect your agent, and you're protected.
+Agents.Security solves this by inspecting every tool call in real time. No rules to write. No configuration needed. Install it, connect your agent, and you're protected.
 
 ## Key Features
 
@@ -77,7 +77,7 @@ Produces native installers:
 
 ## Agent Integration
 
-AEGIS works by wrapping the MCP server command. You change your agent's MCP config to route through `aegis-proxy` instead of calling the MCP server directly.
+Agents.Security works by wrapping the MCP server command. You change your agent's MCP config to route through `agents-security-proxy` instead of calling the MCP server directly.
 
 ### Claude Code
 
@@ -87,11 +87,11 @@ Edit `~/.claude/claude_desktop_config.json`:
 {
   "mcpServers": {
     "gmail": {
-      "command": "aegis-proxy",
+      "command": "agents-security-proxy",
       "args": ["--upstream", "uvx", "--", "mcp-gmail"]
     },
     "filesystem": {
-      "command": "aegis-proxy",
+      "command": "agents-security-proxy",
       "args": ["--upstream", "npx", "--", "@anthropic/mcp-filesystem", "/home/user/projects"]
     }
   }
@@ -106,7 +106,7 @@ Edit `~/.openclaw/config.json`:
 {
   "mcpServers": {
     "gmail": {
-      "command": "aegis-proxy",
+      "command": "agents-security-proxy",
       "args": ["--upstream", "uvx", "--", "mcp-gmail"]
     }
   }
@@ -121,7 +121,7 @@ Edit `~/.clawbot/mcp.json`:
 {
   "mcpServers": {
     "github": {
-      "command": "aegis-proxy",
+      "command": "agents-security-proxy",
       "args": ["--upstream", "npx", "--", "@anthropic/mcp-github"]
     }
   }
@@ -136,7 +136,7 @@ Edit `~/.moltbot/config.json`:
 {
   "mcpServers": {
     "slack": {
-      "command": "aegis-proxy",
+      "command": "agents-security-proxy",
       "args": ["--upstream", "npx", "--", "mcp-slack"]
     }
   }
@@ -153,10 +153,10 @@ For any agent and any MCP server:
 
 ```
 Before:  "command": "<mcp-runner>", "args": ["<mcp-package>", ...]
-After:   "command": "aegis-proxy", "args": ["--upstream", "<mcp-runner>", "--", "<mcp-package>", ...]
+After:   "command": "agents-security-proxy", "args": ["--upstream", "<mcp-runner>", "--", "<mcp-package>", ...]
 ```
 
-The agent connects to AEGIS via stdio. AEGIS spawns the real MCP server as a child process. The agent is unaware of the proxy.
+The agent connects to Agents.Security via stdio. Agents.Security spawns the real MCP server as a child process. The agent is unaware of the proxy.
 
 ---
 
@@ -172,32 +172,32 @@ WRONG — agent can read these:
   ~/config/api-keys.json      ← agent reads this
   ~/secrets.txt               ← agent reads this
 
-RIGHT — use AEGIS credential vault:
+RIGHT — use Agents.Security credential vault:
 
-  AEGIS Vault → OS Keychain   ← agent CANNOT access this
+  Agents.Security Vault → OS Keychain   ← agent CANNOT access this
 ```
 
 AI agents with filesystem access can read ANY file in their allowed directories. Storing API keys, OAuth tokens, or secrets in flat files (`.env`, `config.json`, `secrets.yaml`) means **the agent has your credentials**.
 
-AEGIS prevents this with a three-layer approach:
+Agents.Security prevents this with a three-layer approach:
 
 ### Layer 1: Credential Vault (OS Keychain)
 
-Store all credentials through AEGIS. They go into the OS keychain (macOS Keychain, Windows Credential Manager, Linux Secret Service) — not into files.
+Store all credentials through Agents.Security. They go into the OS keychain (macOS Keychain, Windows Credential Manager, Linux Secret Service) — not into files.
 
 ```bash
-# Store a credential through AEGIS
-aegis-proxy credential add --service gmail --key oauth_token --value "ya29.a0..."
+# Store a credential through Agents.Security
+agents-security-proxy credential add --service gmail --key oauth_token --value "ya29.a0..."
 
-# AEGIS injects it automatically when the gmail MCP server needs it
+# Agents.Security injects it automatically when the gmail MCP server needs it
 # The AI agent never sees the raw token
 ```
 
-The agent sends a tool call like `gmail_read({ query: "..." })`. AEGIS intercepts it, pulls the OAuth token from the vault, injects it into the upstream request, and strips it from the response. The agent never handles credentials.
+The agent sends a tool call like `gmail_read({ query: "..." })`. Agents.Security intercepts it, pulls the OAuth token from the vault, injects it into the upstream request, and strips it from the response. The agent never handles credentials.
 
 ### Layer 2: Sensitive File Detection
 
-Even without the vault, AEGIS blocks agents from reading sensitive files:
+Even without the vault, Agents.Security blocks agents from reading sensitive files:
 
 ```
 Blocked by default:
@@ -209,18 +209,18 @@ Blocked by default:
   shadow, passwd
 ```
 
-If an agent tries to read `~/.ssh/id_rsa`, AEGIS returns an error: `"AEGIS: Access to sensitive file blocked"`.
+If an agent tries to read `~/.ssh/id_rsa`, Agents.Security returns an error: `"Agents.Security: Access to sensitive file blocked"`.
 
 ### Layer 3: Response Redaction
 
-Even in allowed responses, AEGIS scrubs sensitive content:
+Even in allowed responses, Agents.Security scrubs sensitive content:
 
 ```
 Agent reads an email containing:
   "Your verification code is 847293"
 
 Agent receives:
-  "Your verification code is [REDACTED by AEGIS]"
+  "Your verification code is [REDACTED by Agents.Security]"
 ```
 
 Redacted categories: OTPs, passwords, API keys, credit card numbers, SSNs, private keys, seed phrases, bank account numbers.
@@ -228,7 +228,7 @@ Redacted categories: OTPs, passwords, API keys, credit card numbers, SSNs, priva
 ### What You Should Do
 
 1. **Remove secrets from flat files** in directories AI agents can access
-2. **Store credentials in AEGIS vault** — they go to the OS keychain
+2. **Store credentials in Agents.Security vault** — they go to the OS keychain
 3. **Set sensitivity to 7+** if agents access email or financial services
 4. **Use out-of-band notifications** (Telegram) for approval requests — do NOT use a channel the AI can access
 
@@ -240,17 +240,17 @@ If your MCP server needs environment variables (common for API tokens):
 {
   "mcpServers": {
     "github": {
-      "command": "aegis-proxy",
+      "command": "agents-security-proxy",
       "args": ["--upstream", "npx", "--", "@anthropic/mcp-github"],
       "env": {
-        "GITHUB_TOKEN": "aegis:vault:github:token"
+        "GITHUB_TOKEN": "agents-security:vault:github:token"
       }
     }
   }
 }
 ```
 
-The `aegis:vault:*` prefix tells AEGIS to pull the value from the vault at runtime. The actual token never appears in any config file.
+The `agents-security:vault:*` prefix tells Agents.Security to pull the value from the vault at runtime. The actual token never appears in any config file.
 
 ---
 
@@ -258,7 +258,7 @@ The `aegis:vault:*` prefix tells AEGIS to pull the value from the vault at runti
 
 ### Detection (Automatic)
 
-AEGIS ships with compiled regex patterns that detect sensitive content without configuration:
+Agents.Security ships with compiled regex patterns that detect sensitive content without configuration:
 
 | Category | Example Match | Severity |
 |----------|--------------|----------|
@@ -295,7 +295,7 @@ When escalated, you get an approval card (in-app, Telegram, or Slack):
 
 ```
 ┌─────────────────────────────────────────┐
-│ AEGIS — Approval Required               │
+│ Agents.Security — Approval Required               │
 │                                         │
 │ YOUR PROMPT: "Read my latest emails"    │
 │ TOOL: gmail_read                        │
@@ -311,7 +311,7 @@ When escalated, you get an approval card (in-app, Telegram, or Slack):
 
 ## Configuration
 
-AEGIS requires almost no configuration. The only setting most users need:
+Agents.Security requires almost no configuration. The only setting most users need:
 
 ### Sensitivity Slider (1-10)
 
@@ -330,14 +330,14 @@ Set up out-of-band notifications in Settings:
 - **Slack** — use a private channel
 - **In-App only** — simplest, but requires dashboard to be open
 
-AEGIS detects circular dependencies: if an agent has Slack MCP access, AEGIS won't use Slack to confirm Slack-related actions.
+Agents.Security detects circular dependencies: if an agent has Slack MCP access, Agents.Security won't use Slack to confirm Slack-related actions.
 
 ---
 
 ## Architecture
 
 ```
-aegis/
+agents-security/
   crates/
     proxy/        Core firewall — detection, risk scoring, decision gate, MCP proxy
     vault/        Credential storage — OS keychain integration

@@ -1,8 +1,8 @@
 //! Built-in filesystem service adapter.
 //!
-//! AEGIS implements filesystem tools directly instead of delegating to a
-//! third-party MCP server. This means no external process can bypass AEGIS
-//! to access files — AEGIS IS the filesystem service.
+//! Agents.Security implements filesystem tools directly instead of delegating to a
+//! third-party MCP server. This means no external process can bypass Agents.Security
+//! to access files — Agents.Security IS the filesystem service.
 
 use anyhow::{Result, anyhow};
 use serde_json::Value;
@@ -173,11 +173,11 @@ mod tests {
 
         execute_tool("fs_write_file", &serde_json::json!({
             "path": file_path.to_str().unwrap(),
-            "content": "written by AEGIS"
+            "content": "written by Agents.Security"
         })).unwrap();
 
         let content = std::fs::read_to_string(&file_path).unwrap();
-        assert_eq!(content, "written by AEGIS");
+        assert_eq!(content, "written by Agents.Security");
     }
 
     #[test]

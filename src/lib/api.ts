@@ -6,7 +6,7 @@
  */
 
 import type {
-  DailyStats, AegisEvent, PendingRequest, LearnedRule, AuditChainStatus,
+  DailyStats, SecurityEvent, PendingRequest, LearnedRule, AuditChainStatus,
   Service, EnforcementStatus, ServiceCredential,
   Agent, ContextRule, VaultItem,
 } from "./types";
@@ -120,7 +120,7 @@ const demoAgents: Agent[] = [
   },
 ];
 
-const demoEvents: AegisEvent[] = [
+const demoEvents: SecurityEvent[] = [
   {
     id: "evt-001",
     timestamp: new Date(Date.now() - 8000).toISOString(),
@@ -485,9 +485,9 @@ export async function getStats(): Promise<DailyStats> {
 
 // --- Events (Monitor) ---
 
-export async function getRecentEvents(limit = 50): Promise<AegisEvent[]> {
+export async function getRecentEvents(limit = 50): Promise<SecurityEvent[]> {
   if (!isTauri) return demoEvents;
-  return invoke<AegisEvent[]>("get_recent_events", { limit });
+  return invoke<SecurityEvent[]>("get_recent_events", { limit });
 }
 
 // --- Pending Approvals ---

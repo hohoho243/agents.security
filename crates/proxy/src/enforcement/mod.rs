@@ -1,6 +1,6 @@
-//! Three-layer enforcement to prevent AI agents from bypassing AEGIS.
+//! Three-layer enforcement to prevent AI agents from bypassing Agents.Security.
 //!
-//! Layer 1: Credential Gatekeeper — AEGIS owns all tokens, agents can't access services directly
+//! Layer 1: Credential Gatekeeper — Agents.Security owns all tokens, agents can't access services directly
 //! Layer 2: Network Blocking — OS firewall rules block agent processes from outbound API calls
 //! Layer 3: Process Sandbox — MCP servers run sandboxed, can't access network or keychain
 

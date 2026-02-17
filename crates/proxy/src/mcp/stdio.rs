@@ -1,8 +1,8 @@
 //! Stdio transport for MCP proxy.
 //!
 //! Two modes:
-//! 1. Standalone: AEGIS IS the MCP server. Handles tools/list, tools/call directly.
-//! 2. Passthrough: AEGIS wraps an upstream MCP server (child process).
+//! 1. Standalone: Agents.Security IS the MCP server. Handles tools/list, tools/call directly.
+//! 2. Passthrough: Agents.Security wraps an upstream MCP server (child process).
 
 use anyhow::{Result, Context};
 use tokio::io::{AsyncBufReadExt, AsyncWriteExt, BufReader};
@@ -10,14 +10,14 @@ use tokio::process::Command;
 use tracing::{info, warn, debug, error};
 
 use super::message::{McpMessage, McpRequest, McpResponse};
-use crate::AegisProxy;
+use crate::SecurityProxy;
 use crate::decision::Verdict;
 
 /// Run the stdio MCP proxy.
 ///
-/// Agent (stdin) → AEGIS firewall → upstream MCP server (child process)
-/// Agent (stdout) ← AEGIS response filter ← upstream MCP server
-pub async fn run_stdio_proxy(proxy: AegisProxy, upstream_cmd: &str, upstream_args: &[String]) -> Result<()> {
+/// Agent (stdin) → Agents.Security firewall → upstream MCP server (child process)
+/// Agent (stdout) ← Agents.Security response filter ← upstream MCP server
+pub async fn run_stdio_proxy(proxy: SecurityProxy, upstream_cmd: &str, upstream_args: &[String]) -> Result<()> {
     // Spawn the upstream MCP server as a child process
     let mut child = Command::new(upstream_cmd)
         .args(upstream_args)
@@ -40,11 +40,11 @@ pub async fn run_stdio_proxy(proxy: AegisProxy, upstream_cmd: &str, upstream_arg
         std::collections::HashMap::<String, String>::new()
     ));
 
-    info!("AEGIS stdio proxy running");
+    info!("Agents.Security stdio proxy running");
 
     loop {
         tokio::select! {
-            // Agent → AEGIS → Upstream
+            // Agent → Agents.Security → Upstream
             line = agent_reader.next_line() => {
                 let line = match line? {
                     Some(l) => l,
@@ -126,7 +126,7 @@ pub async fn run_stdio_proxy(proxy: AegisProxy, upstream_cmd: &str, upstream_arg
                 }
             }
 
-            // Upstream → AEGIS → Agent
+            // Upstream → Agents.Security → Agent
             line = upstream_reader.next_line() => {
                 let line = match line? {
                     Some(l) => l,
@@ -157,7 +157,7 @@ pub async fn run_stdio_proxy(proxy: AegisProxy, upstream_cmd: &str, upstream_arg
 
                     if let Some(tool_name) = tool_name {
                         if let Some(mut response) = McpResponse::from_message(&msg, &tool_name) {
-                            // Filter response content through AEGIS
+                            // Filter response content through Agents.Security
                             proxy.filter_response(&mut response);
                             let filtered_msg = response.to_message();
                             let json = serde_json::to_string(&filtered_msg)?;
@@ -177,19 +177,19 @@ pub async fn run_stdio_proxy(proxy: AegisProxy, upstream_cmd: &str, upstream_arg
         }
     }
 
-    info!("AEGIS proxy shutting down");
+    info!("Agents.Security proxy shutting down");
     Ok(())
 }
 
-/// Run AEGIS as a standalone MCP server.
-/// AEGIS directly handles all MCP protocol messages.
+/// Run Agents.Security as a standalone MCP server.
+/// Agents.Security directly handles all MCP protocol messages.
 /// tools/list returns tools from registered services.
 /// tools/call goes through the firewall then executes via built-in or wrapped adapters.
-pub async fn run_standalone_server(proxy: AegisProxy) -> Result<()> {
+pub async fn run_standalone_server(proxy: SecurityProxy) -> Result<()> {
     let mut reader = BufReader::new(tokio::io::stdin()).lines();
     let mut writer = tokio::io::stdout();
 
-    info!("AEGIS standalone MCP server running on stdio");
+    info!("Agents.Security standalone MCP server running on stdio");
 
     loop {
         let line = match reader.next_line().await? {
@@ -218,12 +218,12 @@ pub async fn run_standalone_server(proxy: AegisProxy) -> Result<()> {
         }
     }
 
-    info!("AEGIS standalone server shutting down");
+    info!("Agents.Security standalone server shutting down");
     Ok(())
 }
 
 /// Handle a single MCP message in standalone mode
-async fn handle_standalone_message(proxy: &AegisProxy, msg: &McpMessage) -> Option<McpMessage> {
+async fn handle_standalone_message(proxy: &SecurityProxy, msg: &McpMessage) -> Option<McpMessage> {
     let method = msg.method.as_deref()?;
     let id = msg.id.clone();
 
@@ -241,7 +241,7 @@ async fn handle_standalone_message(proxy: &AegisProxy, msg: &McpMessage) -> Opti
                         "tools": { "listChanged": false }
                     },
                     "serverInfo": {
-                        "name": "aegis-proxy",
+                        "name": "agents-security-proxy",
                         "version": "0.1.0"
                     }
                 })),

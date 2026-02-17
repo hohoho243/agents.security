@@ -1,5 +1,5 @@
 [package]
-name = "aegis-vault"
+name = "agents-security-vault"
 version.workspace = true
 edition.workspace = true
 

@@ -159,8 +159,8 @@ export default function Vault() {
             {connecting.authType === "oauth" ? (
               <>
                 <p className="text-[13px] text-fg-secondary leading-relaxed">
-                  AEGIS will open {connecting.name}'s authorization page. You'll grant limited access —
-                  AEGIS stores the token in your OS keychain. AI agents never see the raw credential.
+                  Agents.Security will open {connecting.name}'s authorization page. You'll grant limited access —
+                  Agents.Security stores the token in your OS keychain. AI agents never see the raw credential.
                 </p>
                 <button
                   onClick={() => handleConnect(connecting)}
@@ -174,7 +174,7 @@ export default function Vault() {
               <>
                 <p className="text-[13px] text-fg-secondary leading-relaxed">
                   Paste your {AUTH_LABELS[connecting.authType]} below. It will be encrypted and stored
-                  in your OS keychain. AI agents access services through AEGIS — they never see this value.
+                  in your OS keychain. AI agents access services through Agents.Security — they never see this value.
                 </p>
                 <div className="flex gap-3">
                   <input
@@ -202,7 +202,7 @@ export default function Vault() {
           <div className="px-5 py-3 border-t border-border-light bg-surface-alt">
             <p className="text-[11px] text-fg-muted">
               Stored in OS keychain (macOS Keychain / Linux libsecret / Windows DPAPI).
-              AEGIS injects auth at the proxy layer — agents never see raw secrets.
+              Agents.Security injects auth at the proxy layer — agents never see raw secrets.
             </p>
           </div>
         </div>

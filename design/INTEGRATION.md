@@ -1,24 +1,24 @@
-# AEGIS Integration Guide
+# Agents.Security Integration Guide
 
-## How AEGIS Connects to AI Agents
+## How Agents.Security Connects to AI Agents
 
-AEGIS works as an **MCP proxy** — it sits between AI agents and their MCP servers, inspecting all traffic like a network firewall. No changes to the AI agents or MCP servers are required.
+Agents.Security works as an **MCP proxy** — it sits between AI agents and their MCP servers, inspecting all traffic like a network firewall. No changes to the AI agents or MCP servers are required.
 
 ### Connection Model
 
 ```
-Before AEGIS:
+Before Agents.Security:
   AI Agent ──MCP──► MCP Server ──► Service (Gmail, GitHub, etc.)
 
-After AEGIS:
-  AI Agent ──MCP──► AEGIS Proxy ──MCP──► MCP Server ──► Service
+After Agents.Security:
+  AI Agent ──MCP──► Agents.Security Proxy ──MCP──► MCP Server ──► Service
                         │
                    [Inspect & Decide]
 ```
 
 ### Installation: Agent Config Rewriting
 
-AEGIS auto-detects installed AI agents and rewrites their MCP configuration to route through the AEGIS proxy.
+Agents.Security auto-detects installed AI agents and rewrites their MCP configuration to route through the Agents.Security proxy.
 
 **Claude Code** (`~/.claude/claude_desktop_config.json`):
 ```json
@@ -32,11 +32,11 @@ AEGIS auto-detects installed AI agents and rewrites their MCP configuration to r
   }
 }
 
-// After (AEGIS wraps the upstream command)
+// After (Agents.Security wraps the upstream command)
 {
   "mcpServers": {
     "gmail": {
-      "command": "aegis-proxy",
+      "command": "agents-security-proxy",
       "args": ["--upstream", "uvx", "--", "mcp-gmail"]
     }
   }
@@ -47,11 +47,11 @@ AEGIS auto-detects installed AI agents and rewrites their MCP configuration to r
 
 **OpenClaw** (`~/.openclaw/config.json`): Same pattern.
 
-The original command becomes the `--upstream` argument to `aegis-proxy`. The AI agent connects to AEGIS via stdio, and AEGIS connects to the real MCP server as a child process.
+The original command becomes the `--upstream` argument to `agents-security-proxy`. The AI agent connects to Agents.Security via stdio, and Agents.Security connects to the real MCP server as a child process.
 
 ### What Gets Inspected
 
-| MCP Method | AEGIS Action |
+| MCP Method | Agents.Security Action |
 |-----------|-------------|
 | `tools/list` | Pass through (may filter out blocked tools in future) |
 | `tools/call` | **Full inspection**: detect threats, score risk, decide allow/block/escalate |
@@ -62,11 +62,11 @@ The original command becomes the `--upstream` argument to `aegis-proxy`. The AI 
 
 ### Credential Injection
 
-For services requiring authentication, AEGIS stores credentials in the OS keychain and injects them at the proxy layer:
+For services requiring authentication, Agents.Security stores credentials in the OS keychain and injects them at the proxy layer:
 
 ```
 AI Agent sends:  tools/call { name: "gmail_read", args: { query: "..." } }
-AEGIS adds:      Authorization header from OS keychain
+Agents.Security adds:      Authorization header from OS keychain
 Upstream sees:   Authenticated request
 Agent never sees: The actual OAuth token
 ```
@@ -77,7 +77,7 @@ This means even if an AI agent is compromised, it cannot extract your credential
 
 ## Service-Specific Behavior
 
-AEGIS ships with built-in heuristics. No configuration is needed for any service. The detection engine automatically recognizes sensitive content regardless of which MCP server produces it.
+Agents.Security ships with built-in heuristics. No configuration is needed for any service. The detection engine automatically recognizes sensitive content regardless of which MCP server produces it.
 
 ### Email (Gmail, Outlook)
 
@@ -150,48 +150,48 @@ AEGIS ships with built-in heuristics. No configuration is needed for any service
 
 ### Telegram (Recommended)
 
-1. Open AEGIS Settings > Notification Channel > Telegram
+1. Open Agents.Security Settings > Notification Channel > Telegram
 2. Scan the QR code with Telegram
-3. Send `/start` to the AEGIS bot
-4. AEGIS will confirm the connection
+3. Send `/start` to the Agents.Security bot
+4. Agents.Security will confirm the connection
 
 **Why Telegram is recommended:** AI agents cannot intercept Telegram messages, making it a true out-of-band confirmation channel. Telegram also supports rich message formatting for approval cards.
 
 ### Slack
 
-1. Open AEGIS Settings > Notification Channel > Slack
-2. Install the AEGIS Slack app to your workspace
+1. Open Agents.Security Settings > Notification Channel > Slack
+2. Install the Agents.Security Slack app to your workspace
 3. Choose a private channel for notifications
-4. AEGIS will send a test message to confirm
+4. Agents.Security will send a test message to confirm
 
-**Note:** If the AI agent has Slack MCP access, AEGIS will detect the circular dependency and avoid using Slack to confirm Slack-related actions.
+**Note:** If the AI agent has Slack MCP access, Agents.Security will detect the circular dependency and avoid using Slack to confirm Slack-related actions.
 
 ### In-App Only
 
-Approval requests appear only in the AEGIS dashboard. This is the simplest setup but requires you to have the dashboard open to respond to escalations.
+Approval requests appear only in the Agents.Security dashboard. This is the simplest setup but requires you to have the dashboard open to respond to escalations.
 
 ---
 
 ## Anti-Circular-Dependency
 
-AEGIS automatically detects when a notification channel would create a circular dependency:
+Agents.Security automatically detects when a notification channel would create a circular dependency:
 
-| AI Agent Accessing | AEGIS Will NOT Notify Via |
+| AI Agent Accessing | Agents.Security Will NOT Notify Via |
 |-------------------|--------------------------|
 | Gmail | Gmail/Email |
 | Slack | Slack |
 | Telegram | Telegram |
 | WhatsApp | WhatsApp |
 
-In these cases, AEGIS falls back to the next available channel, or to in-app notification.
+In these cases, Agents.Security falls back to the next available channel, or to in-app notification.
 
 ---
 
 ## Fail-Closed Guarantee
 
-If AEGIS encounters any error during inspection:
+If Agents.Security encounters any error during inspection:
 - The request is **denied** (not allowed)
 - An error event is logged to the audit trail
-- The agent receives a JSON-RPC error: `"AEGIS: Internal firewall error — request denied for safety"`
+- The agent receives a JSON-RPC error: `"Agents.Security: Internal firewall error — request denied for safety"`
 
-This ensures that a crash, timeout, or bug in AEGIS never results in unauthorized access.
+This ensures that a crash, timeout, or bug in Agents.Security never results in unauthorized access.

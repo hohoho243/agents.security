@@ -1,8 +1,8 @@
 {
   "$schema": "https://raw.githubusercontent.com/nicedoc/tauri/HEAD/crates/tauri-cli/schema.json",
-  "productName": "AEGIS",
+  "productName": "Agents.Security",
   "version": "0.1.0",
-  "identifier": "com.aegis.shield",
+  "identifier": "com.agents.security",
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://localhost:5173",
@@ -12,7 +12,7 @@
   "app": {
     "windows": [
       {
-        "title": "AEGIS — AI Shield",
+        "title": "Agents.Security — AI Shield",
         "width": 1200,
         "height": 800,
         "minWidth": 900,
@@ -23,7 +23,7 @@
       }
     ],
     "trayIcon": {
-      "tooltip": "AEGIS — Active & Protecting"
+      "tooltip": "Agents.Security — Active & Protecting"
     },
     "security": {
       "csp": "default-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data:"

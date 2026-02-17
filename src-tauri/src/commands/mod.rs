@@ -82,8 +82,8 @@ pub async fn set_sensitivity(
     let mut proxy = state.proxy.lock().await;
     let clamped = level.clamp(1, 10);
     proxy.config.sensitivity = clamped;
-    proxy.detection = aegis_proxy::detection::engine::DetectionEngine::new(clamped);
-    proxy.risk_scorer = aegis_proxy::analysis::risk::RiskScorer::new(clamped);
+    proxy.detection = agents_security_proxy::detection::engine::DetectionEngine::new(clamped);
+    proxy.risk_scorer = agents_security_proxy::analysis::risk::RiskScorer::new(clamped);
     Ok(clamped)
 }
 
@@ -181,7 +181,7 @@ pub async fn register_service_credentials(
     proxy.credentials.register_service(
         &service_id,
         &display_name,
-        aegis_proxy::enforcement::credentials::AuthType::Bearer,
+        agents_security_proxy::enforcement::credentials::AuthType::Bearer,
         Some(&access_token),
         None,
     ).map_err(|e| e.to_string())?;

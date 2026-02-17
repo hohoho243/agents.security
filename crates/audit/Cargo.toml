@@ -1,5 +1,5 @@
 [package]
-name = "aegis-audit"
+name = "agents-security-audit"
 version.workspace = true
 edition.workspace = true
 
