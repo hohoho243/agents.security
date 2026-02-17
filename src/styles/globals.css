@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: #d0d7de transparent;
+  }
+
+  *::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: #d0d7de;
+  }
+
+  ::selection {
+    background: #dbeafe;
+    color: #1f2328;
+  }
+}
+
+@keyframes flash-red {
+  0% { background-color: rgba(207, 34, 46, 0.15); }
+  100% { background-color: transparent; }
+}
+
+.animate-flash-red {
+  animation: flash-red 0.3s ease-out;
+}

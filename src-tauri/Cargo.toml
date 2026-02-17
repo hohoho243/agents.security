@@ -1,0 +1,31 @@
+[package]
+name = "aegis-app"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+tokio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+chrono.workspace = true
+uuid.workspace = true
+flume.workspace = true
+
+aegis-proxy = { path = "../crates/proxy" }
+aegis-vault = { path = "../crates/vault" }
+aegis-notifier = { path = "../crates/notifier" }
+aegis-audit = { path = "../crates/audit" }
+
+tauri = { version = "2", features = ["tray-icon"] }
+tauri-plugin-shell = "2"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[lib]
+name = "aegis_app_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+path = "src/lib.rs"
